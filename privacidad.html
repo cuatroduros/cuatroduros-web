@@ -23,11 +23,9 @@
   <a class="marca" href="/" aria-label="Cuatro Duros, inicio"><span class="moneda" aria-hidden="true">4</span><b>CUATRO DUROS</b></a>
   <nav class="nav" aria-label="Principal">
     <a href="/guias/">Guías</a>
-    <a href="/guias/#primer-sueldo">Primer sueldo</a>
-    <a href="/guias/#bancos">Bancos</a>
-    <a href="/guias/#ahorrar">Ahorrar</a>
-    <a href="/guias/#invertir">Invertir</a>
-    <a href="/herramientas/calculadora-interes-compuesto">Calculadora</a>
+    <a href="/comparativas/cuentas-estudiantes">Comparativa</a>
+    <a href="/herramientas/calculadora-interes-compuesto">Calculadoras</a>
+    <a href="/sobre-mi">Sobre mí</a>
   </nav>
   <a class="btn btn-oro" href="/#pide"><span class="largo">Pídeme un vídeo</span><span class="corto">Pide un vídeo</span></a>
 </div></header>
@@ -56,10 +54,8 @@
 
 <footer class="pie"><div class="w pie-cols">
   <div class="pie-marca"><a class="marca" href="/" aria-label="Cuatro Duros, inicio"><span class="moneda" aria-hidden="true">4</span><b>CUATRO DUROS</b></a><p>Finanzas personales para quien empieza con poco. Divulgación, no asesoramiento financiero personalizado. Si un enlace es de afiliado, lo indico siempre.</p></div>
-  <div><b>Guías</b><a href="/guias/#primer-sueldo">Primer sueldo</a><a href="/guias/#bancos">Bancos</a><a href="/guias/#ahorrar">Ahorrar</a><a href="/guias/#invertir">Invertir</a></div>
-  <div><b>Herramientas</b><a href="/comparativas/cuentas-estudiantes">Cuentas para estudiantes</a><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a><a href="/#calculadora">Alquiler y sueldo</a><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></div>
-  <div><b>Cuatro Duros</b><a href="/sobre-mi">Sobre mí</a><a href="/tiktok">Vídeos</a><a href="/#pide">Pídeme un vídeo</a></div>
-  <div><b>Sígueme</b><a href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank">TikTok</a><a href="https://www.instagram.com/cuatro.duros/" rel="noopener" target="_blank">Instagram</a><a href="https://www.youtube.com/@cuatrodurosweb" rel="noopener" target="_blank">YouTube</a></div>
+  <div><b>La web</b><a href="/guias/">Guías</a><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a><a href="/herramientas/calculadora-interes-compuesto">Calculadora de interés compuesto</a><a href="/herramientas/alquiler-y-sueldo">Calculadora de alquiler</a><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></div>
+  <div><b>Cuatro Duros</b><a href="/sobre-mi">Sobre mí</a><a href="/tiktok">Vídeos</a><a href="/#pide">Pídeme un vídeo</a><a href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank">TikTok</a><a href="https://www.instagram.com/cuatro.duros/" rel="noopener" target="_blank">Instagram</a><a href="https://www.youtube.com/@cuatrodurosweb" rel="noopener" target="_blank">YouTube</a></div>
 </div><div class="w pie-legal"><span>© 2026 Cuatro Duros</span><nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav></div></footer><script>
 (function(){
   var h=document.querySelector('.top'); if(!h) return;
@@ -75,6 +71,12 @@
   },{passive:true});
   h.addEventListener('focusin',function(){ h.classList.remove('oculta'); });
 })();
+var ix=document.querySelector('details.indice');
+if(ix){ if(matchMedia('(min-width:981px)').matches) ix.open=true;
+  var ls=[].slice.call(ix.querySelectorAll('a')), hs=ls.map(function(a){return document.getElementById(decodeURIComponent(a.hash.slice(1)))});
+  var spy=function(){var k=-1;hs.forEach(function(h,i){ if(h && h.getBoundingClientRect().top<140) k=i; });ls.forEach(function(a,i){a.classList.toggle('on',i===k)});};
+  window.addEventListener('scroll',spy,{passive:true}); spy();
+  ls.forEach(function(a){a.addEventListener('click',function(){ if(!matchMedia('(min-width:981px)').matches) ix.open=false; });}); }
 document.querySelectorAll('.tabla-caja').forEach(function(t){ if(t.scrollWidth>t.clientWidth+4) t.classList.add('desliza'); });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4632b8381dc14287bb5d15cd012a74ab"}'></script><!-- End Cloudflare Web Analytics -->
