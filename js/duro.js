@@ -58,7 +58,7 @@
   };
 
   // --- interfaz ---
-  const AV = window.DD_AVATAR || '/img/avatar.webp';
+  const AV = window.DD_AVATAR || '/img/avatar.webp?v=5.6';
   document.body.insertAdjacentHTML('beforeend', `
   <button class="dd-boton" type="button" aria-label="Pregúntale a Don Duro"><img src="${AV}" alt=""><span>Pregúntale a Don Duro</span></button>
   <section class="dd-panel" role="dialog" aria-label="Don Duro" aria-modal="false">

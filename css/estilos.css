@@ -142,7 +142,7 @@ section.seccion[id] .seccion-cab h2{font-size:clamp(26px,3vw,32px)!important}
 .indice a:hover{color:var(--verde);text-decoration:underline}
 .caja{border-radius:14px;padding:20px 24px;margin:32px 0;font-size:17px;line-height:1.65}
 .caja-yo{position:relative;border-radius:0;background:none;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:22px 0 22px 68px;font-size:18.5px;color:var(--tinta)}
-.caja-yo::before{content:"";position:absolute;left:0;top:22px;width:50px;height:50px;border-radius:50%;background:url(/img/avatar.webp) center/cover}
+.caja-yo::before{content:"";position:absolute;left:0;top:22px;width:50px;height:50px;border-radius:50%;background:url(/img/avatar.webp?v=5.6) center/cover}
 .caja-yo strong:first-child{display:block;font:800 15px/1.2 var(--t);font-stretch:112%;margin-bottom:6px;color:var(--verde)}
 .caja-aviso{background:var(--hueso);color:var(--gris);font-size:15px}
 .caja-aviso a{color:var(--verde)}
