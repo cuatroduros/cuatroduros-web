@@ -12,83 +12,119 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cuatroduros.es/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/estilos.css?v=5.6">
+<link rel="preload" href="/fonts/franklin-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/estilos.css?v=6.0">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="top"><div class="w">
-  <a class="marca" href="/" aria-label="Cuatro Duros, inicio"><span class="moneda" aria-hidden="true">4</span><b>CUATRO DUROS</b></a>
-  <nav class="nav" aria-label="Principal">
-    <a href="/guias/">Guías</a>
-    <a href="/comparativas/cuentas-estudiantes">Comparativa</a>
-    <a href="/herramientas/">Calculadoras</a>
-    <a href="/sobre-mi">Sobre mí</a>
-  </nav>
-  <a class="btn btn-oro" href="/#pide"><span class="largo">Pídeme un vídeo</span><span class="corto">Pide un vídeo</span></a>
+<header class="m-cab"><div class="m-caja">
+  <a class="m-marca" href="/" aria-label="Cuatro Duros, inicio"><img src="/img/avatar.webp?v=6.0" alt="" width="34" height="34">Cuatro Duros</a>
+  
+  <nav class="m-redes" aria-label="Redes"><a href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank">TikTok</a><a href="https://www.instagram.com/cuatro.duros/" rel="noopener" target="_blank">Instagram</a><a href="https://www.youtube.com/@cuatrodurosweb" rel="noopener" target="_blank">YouTube</a><a class="m-pide-cab" href="/#pide">Pídeme un vídeo</a></nav>
 </div></header>
+<nav class="m-temas" aria-label="Temas"><div class="m-caja">
+  <a href="/guias/#primer-sueldo">Primer sueldo</a><a href="/guias/#bancos">Bancos</a><a href="/guias/#ahorrar">Ahorrar</a><a href="/guias/#invertir">Invertir</a><a href="/guias/">Todas las guías</a><span class="m-sep" aria-hidden="true"></span><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a><a href="/herramientas/">Calculadoras</a><a href="/sobre-mi">Sobre mí</a>
+</div></nav>
 
-<main id="contenido">
-<div class="inicio">
-<section class="hero"><div class="w">
-  <div class="hero-txt">
-    <h1>Tu dinero, explicado por alguien <em>de&nbsp;tu&nbsp;edad.</em></h1>
-    <p class="ent">Nómina, bancos, alquiler e inversión cuando empiezas con poco. Cada cifra con su fuente y su fecha.</p>
-    <div class="acciones">
-      <a class="btn btn-oro" href="#empezar">Por dónde empiezo <span aria-hidden="true">→</span></a>
-      <a class="sec-l pregunta" href="#" data-don-duro><img src="/img/avatar.webp?v=5.6" alt="" width="30" height="30">Pregúntale a Don Duro</a>
-    </div>
-    <ul class="sellos"><li><b>29</b> guías</li><li><b>1</b> comparativa de bancos</li><li><b>2</b> calculadoras</li></ul>
+<main id="contenido" class="m-inicio">
+<section class="m-pregunta" aria-labelledby="h-pre"><div class="m-caja">
+  <div class="m-txt">
+    <h1 id="h-pre">¿Qué duda de dinero tienes?</h1>
+    <form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Por ejemplo: finiquito"><button type="submit">Preguntar</button></form>
+    <p class="m-ayuda">Don Duro busca en las 29 guías y te lleva a la respuesta, con su fuente.</p>
+    <div class="m-chips"><button type="button" data-dd-q="horas extra pagar">¿Me tienen que pagar las horas extra?</button><button type="button" data-dd-q="tengo que hacer la renta estudiante">¿Tengo que hacer la renta?</button><button type="button" data-dd-q="cuenta sin comisiones">¿Qué cuenta no cobra comisiones?</button><button type="button" data-dd-q="cuanto dinero empezar a invertir">¿Con cuánto empiezo a invertir?</button></div>
   </div>
-  <div class="hero-dd" data-don-duro role="button" tabindex="0" aria-label="Hablar con Don Duro"><img src="/img/dd-senala.webp" alt="Don Duro, la mascota de Cuatro Duros" width="760" height="744" fetchpriority="high"></div>
+  <img class="m-dd" src="/img/dd-senala.webp?v=6.0" alt="Don Duro, la moneda de Cuatro Duros, señalando hacia arriba" width="250" height="245">
 </div></section>
 
-<section class="sec" id="empezar"><div class="w">
-  <div class="sec-cab"><div><h2>¿En qué punto estás?</h2><p>Elige tu situación y te llevo a lo que necesitas ahora, sin leerte veinte artículos.</p></div></div>
-  <ol class="situ">
-    <li><a href="/guias/primera-nomina"><span class="n">01</span><h3>Acabo de cobrar mi primera nómina</h3><p>Bruto y neto, el orden para repartirla y si te toca hacer la renta.</p><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li>
-    <li><a href="/comparativas/cuentas-estudiantes"><span class="n">02</span><h3>Quiero un banco que no me cobre</h3><p>Cuentas para estudiantes y jóvenes, comparadas con sus requisitos.</p><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li>
-    <li><a href="/guias/#ahorrar"><span class="n">03</span><h3>Quiero ahorrar para algo concreto</h3><p>Un viaje, el colchón para imprevistos o la fianza de un piso.</p><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li>
-    <li><a href="/guias/#invertir"><span class="n">04</span><h3>Quiero empezar a invertir con poco</h3><p>Fondos indexados, brókers y cuánto hace falta para empezar.</p><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li>
-  </ol>
-</div></section>
-
-<section class="sec"><div class="w">
-  <div class="sec-cab"><div><h2>Lo último</h2></div><a class="enlace" href="/guias/">Todas las guías&nbsp;→</a></div>
-  <ol class="g-ult">
-    <li><a class="g-fila" href="/guias/roaming-fuera-ue-esim"><span class="g-cat">Viajar</span><span class="g-txt"><span class="g-tit">Roaming fuera de la UE: lo que te cobra tu compañía en cada destino</span><span class="g-sub"><b>12,10 €</b> el mega en Turquía o Marruecos con Movistar</span></span><span class="g-min">7 min</span><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li>
-    <li><a class="g-fila" href="/guias/roaming-andorra-esim"><span class="g-cat">Viajar</span><span class="g-txt"><span class="g-tit">Roaming en Andorra: cuánto te cobra tu compañía y cómo ahorrártelo</span><span class="g-sub"><b>9 €</b> al día de datos con Movistar y O2</span></span><span class="g-min">5 min</span><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li>
-    <li><a class="g-fila" href="/guias/loteria-navidad-cuanto-se-lleva-hacienda"><span class="g-cat">Impuestos</span><span class="g-txt"><span class="g-tit">Lotería de Navidad 2026: cuánto se lleva Hacienda y cuánto cobras de verdad</span><span class="g-sub"><b>20 %</b> se queda Hacienda de lo que pasa de 40.000 €</span></span><span class="g-min">4 min</span><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li>
-    <li><a class="g-fila" href="/guias/cuanto-pagar-de-movil"><span class="g-cat">Ahorrar</span><span class="g-txt"><span class="g-tit">¿Cuánto deberías pagar de móvil?</span><span class="g-sub"><b>10 €</b> al mes: más, solo de móvil, es pagar de más</span></span><span class="g-min">4 min</span><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li>
-  </ol>
-</div></section>
-
-<section class="peticion" id="pide"><div class="w">
-  <div><h2>¿De qué quieres que hable?</h2><p>Si hay algo de dinero que no entiendes y no está en la web, pídemelo. Leo todas las peticiones y las que más se repiten acaban siendo vídeo y guía.</p></div>
-  <div class="pv">
+<section class="m-apertura"><div class="m-caja">
+  <article class="m-lead">
+    <a class="m-foto" href="/guias/horas-extra"><img src="/img/portadas/horas-extra.webp" alt="Portada del vídeo: más de 1 de cada 3 horas extra no se paga, 36 %" width="640" height="800"></a>
+    <div>
+      <span class="m-tema">Tu primer sueldo, capítulo 3</span>
+      <h2 class="m-lead-tit"><a href="/guias/horas-extra">Más de 1 de cada 3 horas extra no se paga: cuánto vale la tuya y cómo reclamarla</a></h2>
+      <p class="m-dek">Lo que dice la ley, la cuenta para saber cuánto vale tu hora y los 4 pasos si te deben horas. Tienes un año para reclamarlas.</p>
+      <p class="m-meta"><span>Por Marcos</span><span>15 de diciembre de 2026</span><span>6 min</span><span class="m-vid">Con vídeo</span></p>
+      <ul class="m-rel">
+        <li><a href="/guias/periodo-de-prueba">Periodo de prueba: <b>2 meses</b> como máximo desde el 19 de noviembre (1 si es temporal)</a></li><li><a href="/guias/declaracion-renta-estudiante">¿Tengo que hacer la renta si soy estudiante? <b>22.000 €</b> brutos con un pagador: por debajo, no estás obligado</a></li>
+      </ul>
+    </div>
+  </article>
+  <aside class="m-lateral">
+    <h2>Empieza por aquí</h2>
+    <ol class="m-lista-n">
+      <li><a href="/guias/primera-nomina"><span>Qué hacer con tu primera nómina<small>Bruto y neto, y una regla fácil para repartirla</small></span></a></li>
+      <li><a href="/comparativas/cuentas-estudiantes"><span>Las 5 cuentas para jóvenes sin comisiones<small>Comparadas con sus requisitos reales</small></span></a></li>
+      <li><a href="/guias/fondo-emergencia-estudiante"><span>Fondo de emergencia siendo estudiante<small>Cuánto guardar y dónde</small></span></a></li>
+      <li><a href="/guias/cuanto-dinero-empezar-invertir"><span>Cuánto dinero necesitas para empezar a invertir<small>Basta con 1 €</small></span></a></li>
+    </ol>
+    <section class="m-pide" id="pide" aria-labelledby="h-pide">
+      <h2 id="h-pide">¿No encuentras tu duda?</h2>
+      <p>Pídemela. Las que más se repiten acaban siendo vídeo y guía.</p>
+      <div class="pv">
     <form novalidate>
-      <label for="tema">Tu idea para un vídeo</label>
-      <textarea id="tema" name="tema" maxlength="200" placeholder="Por ejemplo: cómo funciona el Bizum de empresa" required></textarea>
+      <label for="tema">Tu duda, en una frase</label>
+      <textarea id="tema" name="tema" maxlength="200" placeholder="Por ejemplo: qué pasa si me despiden en el periodo de prueba" required></textarea>
       <span class="cont">Máximo 200 caracteres, solo texto</span>
       <div class="fila"><label for="email">Tu correo, si quieres que te avise cuando salga <span style="font-weight:400">(opcional)</span></label><input type="text" id="email" name="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com"></div>
       <label class="consent"><input type="checkbox" name="acepto"><span>Acepto que Cuatro Duros use mi correo solo para avisarme de este vídeo y de lo que publique, según la <a href="/privacidad">política de privacidad</a>. Me puedo dar de baja con un clic.</span></label>
       <input class="trampa" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-oro" type="submit">Enviar mi idea</button>
+      <button class="btn btn-oro" type="submit">Enviar</button>
       <p class="pv-nota" role="status" aria-live="polite">No hace falta registrarse. Lo que escribas no se publica en la web.</p>
     </form>
     <p class="pv-ok"><b>¡Recibido!</b> Gracias por la idea. Si dejaste tu correo, te aviso cuando salga.</p>
   </div>
-</div></section>
 </div>
+    </section>
+  </aside>
+</div></section>
 
+<section class="m-bloque" aria-labelledby="h-serie"><div class="m-caja">
+  <div class="m-bloque-cab"><div><h2 id="h-serie">Tu primer sueldo</h2><p>La serie de TikTok, capítulo a capítulo.</p></div><a href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank">Ver la serie en TikTok</a></div>
+  <div class="m-serie">
+    <a class="m-tarjeta" href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank"><div class="m-foto"><img src="/img/portadas/video-contrato-navidad.webp" alt="Portada: contrato de Navidad, al acabar te deben más de 140 €" width="640" height="800" loading="lazy"></div><span class="m-tema">Capítulo 1</span><h3>Contrato de Navidad: lo que te deben cuando acaba</h3></a>
+    <a class="m-tarjeta" href="/guias/periodo-de-prueba"><div class="m-foto"><img src="/img/portadas/periodo-de-prueba.webp" alt="Portada: el periodo de prueba cambió, ahora 2 meses como máximo" width="640" height="800" loading="lazy"></div><span class="m-tema">Capítulo 2</span><h3>Periodo de prueba: cuánto dura y cuándo no vale</h3></a>
+    <a class="m-tarjeta" href="/guias/horas-extra"><div class="m-foto"><img src="/img/portadas/horas-extra.webp" alt="Portada del vídeo: más de 1 de cada 3 horas extra no se paga, 36 %" width="640" height="800" loading="lazy"></div><span class="m-tema">Capítulo 3</span><h3>Horas extra: cuánto te tienen que pagar</h3></a>
+    <a class="m-tarjeta m-pronto" href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank"><div class="m-foto"><span>El capítulo 4 sale pronto</span><small>@cuatro.duros en TikTok</small><img src="/img/dd-senala.webp?v=6.0" alt="" width="200" height="196" loading="lazy"></div><span class="m-tema">Capítulo 4</span><h3>Sígueme en TikTok para verlo el primero</h3></a>
+  </div>
+</div></section>
+
+<section class="m-bloque" aria-labelledby="h-temas"><div class="m-caja">
+  <div class="m-bloque-cab"><div><h2 id="h-temas">Por temas</h2><p>29 guías, cada una con la cifra que importa.</p></div><a href="/guias/">Todas las guías</a></div>
+  <div class="m-cols">
+    <div class="m-col"><h3>Primer sueldo <a href="/guias/#primer-sueldo">Ver todas</a></h3><ul><li><a href="/guias/tramos-irpf-si-gano-mas-pago-mas">¿Si gano más, Hacienda se queda más?<b><strong>Nunca</strong> cobras menos por subir de tramo</b></a></li><li><a href="/guias/como-hacer-la-declaracion-de-la-renta">Cómo hacer la declaración de la renta paso a paso<b><strong>2 pagos</strong> sin intereses si te sale a pagar</b></a></li><li><a href="/guias/primera-nomina">Qué hacer con tu primera nómina<b><strong>50/30/20</strong> una regla fácil para repartir el sueldo</b></a></li></ul></div>
+    <div class="m-col"><h3>Bancos <a href="/guias/#bancos">Ver todas</a></h3><ul><li><a href="/guias/cuentas-remuneradas-jovenes">Cuentas remuneradas para jóvenes: dónde tener tus ahorros<b><strong>73 €</strong> al año con 3.000 € al 3 %, tras impuestos</b></a></li><li><a href="/guias/evitar-comisiones-banco">Cómo evitar las comisiones del banco (y qué hacer si te cobran una)<b><strong>0 €</strong> de mantenimiento: hay cuentas sin nómina</b></a></li><li><a href="/guias/cuenta-joven-hasta-que-edad">Cuenta joven: hasta qué edad dura y qué pasa después<b><strong>29-35 años</strong> ahí suele acabarse la cuenta gratis</b></a></li></ul></div>
+    <div class="m-col"><h3>Ahorrar <a href="/guias/#ahorrar">Ver todas</a></h3><ul><li><a href="/guias/roaming-fuera-ue-esim">Roaming fuera de la UE: lo que cobra tu compañía en cada destino<b><strong>12,10 €</strong> el mega en Turquía o Marruecos con Movistar</b></a></li><li><a href="/guias/cuanto-pagar-de-movil">¿Cuánto deberías pagar de móvil?<b><strong>10 €</strong> al mes: más, solo de móvil, es pagar de más</b></a></li><li><a href="/guias/cuanto-cuesta-salir-de-fiesta">¿Cuánto te cuesta de verdad salir de fiesta?<b><strong>84 €</strong> cuesta una noche normal de ejemplo</b></a></li></ul></div>
+    <div class="m-col"><h3>Invertir <a href="/guias/#invertir">Ver todas</a></h3><ul><li><a href="/guias/invertir-50-euros-al-mes-desde-los-18">¿Cuánto tendrías con 50 € al mes desde los 18?<b><strong>113.000 €</strong> a los 65 con 50 € al mes desde los 18*</b></a></li><li><a href="/guias/plan-pensiones-o-fondo-indexado">Plan de pensiones o fondo indexado: cuál te conviene si tienes veintipocos<b><strong>1.500 €</strong> al año: el límite de aportación en 2026</b></a></li><li><a href="/guias/mejores-brokers-empezar-invertir">Mejores brókers para empezar a invertir con poco dinero<b><strong>0 €</strong> por compra con un plan mensual gratis</b></a></li></ul></div>
+  </div>
+</div></section>
+
+<section class="m-bloque" aria-labelledby="h-util"><div class="m-caja">
+  <div class="m-bloque-cab"><div><h2 id="h-util">Haz tus cuentas</h2><p>Gratis y sin registrarte.</p></div><a href="/herramientas/">Todas las calculadoras</a></div>
+  <div class="m-utiles">
+    <a class="m-util" href="/comparativas/cuentas-estudiantes"><span class="m-tipo">Comparativa</span><h3>Cuentas para estudiantes y jóvenes</h3><p>5 cuentas sin mantenimiento ni nómina.</p><span class="m-usar">Ver la comparativa</span></a>
+    <a class="m-util" href="/herramientas/alquiler-y-sueldo"><span class="m-tipo">Calculadora</span><h3>¿Cuánto tienes que cobrar para pagar el alquiler?</h3><p>Con la regla del 30 %.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-interes-compuesto"><span class="m-tipo">Calculadora</span><h3>Interés compuesto</h3><p>Lo que crece lo que ahorras cada mes.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/checklist-primera-nomina"><span class="m-tipo">Checklist</span><h3>Tu primer sueldo, punto por punto</h3><p>Lo que revisar en tu primera nómina.</p><span class="m-usar">Abrir la checklist</span></a>
+  </div>
+</div></section>
+
+<section class="m-caja m-detras-caja" aria-labelledby="h-detras"><div class="m-detras">
+  <img src="/img/dd-sorpresa.webp?v=6.0" alt="Don Duro sorprendido" width="220" height="188" loading="lazy">
+  <div><h2 id="h-detras">Hola, soy Marcos. Don Duro es mi moneda.</h2><p>Empecé igual que tú: con el primer sueldo y sin saber por dónde. Explico el dinero en vídeos cortos y aquí dejo la guía completa, con la cifra exacta y la ley o la fuente de cada dato.</p></div>
+  <div class="m-enl"><a class="m-oro" href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank">Ver los vídeos en TikTok</a><a href="/sobre-mi">Más sobre mí</a></div>
+</div></section>
 </main>
 
-<footer class="pie"><div class="w pie-cols">
-  <div class="pie-marca"><a class="marca" href="/" aria-label="Cuatro Duros, inicio"><span class="moneda" aria-hidden="true">4</span><b>CUATRO DUROS</b></a><p>Finanzas personales para quien empieza con poco. Divulgación, no asesoramiento financiero personalizado. Si un enlace es de afiliado, lo indico siempre.</p></div>
-  <div><b>La web</b><a href="/guias/">Guías</a><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a><a href="/herramientas/calculadora-interes-compuesto">Calculadora de interés compuesto</a><a href="/herramientas/alquiler-y-sueldo">Calculadora de alquiler</a><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></div>
-  <div><b>Cuatro Duros</b><a href="/sobre-mi">Sobre mí</a><a href="/tiktok">Vídeos</a><a href="/#pide">Pídeme un vídeo</a><a href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank">TikTok</a><a href="https://www.instagram.com/cuatro.duros/" rel="noopener" target="_blank">Instagram</a><a href="https://www.youtube.com/@cuatrodurosweb" rel="noopener" target="_blank">YouTube</a></div>
-</div><div class="w pie-legal"><span>© 2026 Cuatro Duros</span><nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav></div></footer><script>
+<footer class="m-pie"><div class="m-caja">
+  <div><a class="m-marca" href="/" aria-label="Cuatro Duros, inicio"><img src="/img/avatar.webp?v=6.0" alt="" width="34" height="34">Cuatro Duros</a>
+  <p>Finanzas personales para quien empieza con poco. Divulgación, no asesoramiento financiero personalizado. Si un enlace es de afiliado, lo indico siempre.</p></div>
+  <div><h2>Temas</h2><ul><li><a href="/guias/#primer-sueldo">Primer sueldo</a></li><li><a href="/guias/#bancos">Bancos</a></li><li><a href="/guias/#ahorrar">Ahorrar</a></li><li><a href="/guias/#invertir">Invertir</a></li><li><a href="/guias/">Todas las guías</a></li></ul></div>
+  <div><h2>Herramientas</h2><ul><li><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a></li><li><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a></li><li><a href="/herramientas/alquiler-y-sueldo">Alquiler y sueldo</a></li><li><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></li></ul></div>
+  <div><h2>Cuatro Duros</h2><ul><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tiktok">Vídeos</a></li><li><a href="/#pide">Pídeme un vídeo</a></li></ul></div>
+  <div><h2>Síguenos</h2><ul><li><a href="https://www.tiktok.com/@cuatro.duros" rel="noopener" target="_blank">TikTok</a></li><li><a href="https://www.instagram.com/cuatro.duros/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.youtube.com/@cuatrodurosweb" rel="noopener" target="_blank">YouTube</a></li></ul></div>
+  <div class="m-legal"><span>© 2026 Cuatro Duros</span><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
+</div></footer><script>
 (function(){
   var h=document.querySelector('.top'); if(!h) return;
   var y=window.scrollY, pend=false;
@@ -112,6 +148,6 @@ if(ix){ if(matchMedia('(min-width:981px)').matches) ix.open=true;
 document.querySelectorAll('.tabla-caja').forEach(function(t){ if(t.scrollWidth>t.clientWidth+4) t.classList.add('desliza'); });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4632b8381dc14287bb5d15cd012a74ab"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/js/config.js?v=5.6" defer></script><script src="/js/guias.js?v=5.6" defer></script><script src="/js/duro.js?v=5.6" defer></script>
+<script src="/js/config.js?v=6.0" defer></script><script src="/js/guias.js?v=6.0" defer></script><script src="/js/duro.js?v=6.0" defer></script>
 </body>
 </html>

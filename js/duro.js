@@ -117,6 +117,11 @@
     msg(esc(b.textContent),'yo'); setTimeout(() => responder(q), 250);
   });
 
+  // Buscadores de la cabecera y la portada: abren a Don Duro con la pregunta ya hecha
+  function preguntar(q, mostrar){ q = String(q||'').trim(); abrir(); if(!q) return; msg(esc(mostrar||q),'yo'); setTimeout(() => responder(q), 250); }
+  document.querySelectorAll('form[data-dd-busca]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const i = f.querySelector('input'); preguntar(i.value); i.value=''; }));
+  document.querySelectorAll('[data-dd-q]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); preguntar(b.getAttribute('data-dd-q'), b.textContent); }));
+
   // --- Pídeme un vídeo ---
   // Solo texto (sin archivos ni enlaces), filtro de palabrotas, trampa para bots y máximo 3 envíos al día por navegador.
   // La petición llega al correo de Cuatro Duros con Web3Forms. Si deja su correo y acepta, se apunta en MailerLite
