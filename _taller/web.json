@@ -8,7 +8,11 @@
   {"cap": 3, "titulo": "Horas extra: cuánto te tienen que pagar", "guia": "horas-extra", "alt": "Portada del vídeo: más de 1 de cada 3 horas extra no se paga, 36 %",
    "titular": "Más de 1 de cada 3 horas extra no se paga: cuánto vale la tuya y cómo reclamarla",
    "entradilla": "Lo que dice la ley, la cuenta para saber cuánto vale tu hora y los 4 pasos si te deben horas. Tienes un año para reclamarlas.",
-   "video": "Más de 1 de cada 3 horas extra no se paga"}
+   "video": "Más de 1 de cada 3 horas extra no se paga"},
+  {"cap": 4, "titulo": "Paro con menos de un año: el subsidio desde 3 meses", "guia": "paro-poco-cotizado", "alt": "Portada del vídeo: ¿menos de 1 año trabajado? 570 € al mes",
+   "titular": "¿Menos de un año trabajado? Con 3 meses ya puedes cobrar 570 € al mes",
+   "entradilla": "Los requisitos, cuántos meses te tocan, cómo contar tus días en la vida laboral y cómo pedirlo en 15 días hábiles sin perder ni uno.",
+   "video": "¿Paro con menos de un año trabajado?"}
  ],
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
