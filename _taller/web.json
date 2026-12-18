@@ -1,0 +1,26 @@
+{
+ "version": "6.0",
+ "serie": [
+  {"cap": 1, "titulo": "Contrato de Navidad: lo que te deben cuando acaba", "guia": null, "portada": "video-contrato-navidad", "alt": "Portada: contrato de Navidad, al acabar te deben más de 140 €"},
+  {"cap": 2, "titulo": "Periodo de prueba: cuánto dura y cuándo no vale", "guia": "periodo-de-prueba", "alt": "Portada: el periodo de prueba cambió, ahora 2 meses como máximo",
+   "titular": "El periodo de prueba cambió: 2 meses como máximo y cuándo no vale",
+   "video": "El periodo de prueba cambió: ahora, 2 meses como máximo"},
+  {"cap": 3, "titulo": "Horas extra: cuánto te tienen que pagar", "guia": "horas-extra", "alt": "Portada del vídeo: más de 1 de cada 3 horas extra no se paga, 36 %",
+   "titular": "Más de 1 de cada 3 horas extra no se paga: cuánto vale la tuya y cómo reclamarla",
+   "entradilla": "Lo que dice la ley, la cuenta para saber cuánto vale tu hora y los 4 pasos si te deben horas. Tienes un año para reclamarlas.",
+   "video": "Más de 1 de cada 3 horas extra no se paga"}
+ ],
+ "relacionadas_fijas": ["declaracion-renta-estudiante"],
+ "empieza": [
+  ["/guias/primera-nomina", "Qué hacer con tu primera nómina", "Bruto y neto, y una regla fácil para repartirla"],
+  ["/comparativas/cuentas-estudiantes", "Las 5 cuentas para jóvenes sin comisiones", "Comparadas con sus requisitos reales"],
+  ["/guias/fondo-emergencia-estudiante", "Fondo de emergencia siendo estudiante", "Cuánto guardar y dónde"],
+  ["/guias/cuanto-dinero-empezar-invertir", "Cuánto dinero necesitas para empezar a invertir", "Basta con 1 €"]
+ ],
+ "temas": [
+  ["primer-sueldo", "Primer sueldo", ["tramos-irpf-si-gano-mas-pago-mas", "como-hacer-la-declaracion-de-la-renta", "primera-nomina"]],
+  ["bancos", "Bancos", ["cuentas-remuneradas-jovenes", "evitar-comisiones-banco", "cuenta-joven-hasta-que-edad"]],
+  ["ahorrar", "Ahorrar", ["roaming-fuera-ue-esim", "cuanto-pagar-de-movil", "cuanto-cuesta-salir-de-fiesta"]],
+  ["invertir", "Invertir", ["invertir-50-euros-al-mes-desde-los-18", "plan-pensiones-o-fondo-indexado", "mejores-brokers-empezar-invertir"]]
+ ]
+}

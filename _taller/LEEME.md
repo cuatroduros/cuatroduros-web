@@ -1,0 +1,28 @@
+# Taller de la web (diseño v6)
+
+Esta carpeta no se publica: GitHub Pages ignora las carpetas que empiezan por `_`.
+Sirve para que la web nueva no se rompa cuando se añade una guía.
+
+## Añadir una guía nueva
+
+1. Copia una guía v6 que se parezca (por ejemplo `guias/horas-extra.html`) y cambia el texto.
+   Fírmala como «Marcos» y pon la fecha en la línea «Revisado el …».
+2. Añade su fila en `guias/index.html`, en su tema, con la cifra gancho en `<b>…</b>`.
+3. Añádela a `sitemap.xml` y a `js/guias.js`, que es lo que lee Don Duro para buscar.
+4. Crea su portada:
+   - con vídeo: `node _taller/portada/portada.js <slug> fotograma.png` (un fotograma de 1080 × 1920 del vídeo);
+   - sin vídeo: `node _taller/portada/portada.js <slug>`.
+5. Si es un capítulo de «Tu primer sueldo», añádelo a `serie` en `_taller/web.json`
+   (`guia`, `titulo`, `alt` y, si quieres, `titular`, `entradilla` y `video`).
+   El último capítulo con guía pasa solo a ser la apertura de la portada.
+   Un capítulo que aún no tiene guía lleva `"guia": null` y enlaza a TikTok.
+6. Ejecuta `python3 _taller/actualizar.py`. Pone cabecera, pie, portadas, lateral y portada,
+   cuenta las guías y avisa de lo que falte. Se puede ejecutar las veces que haga falta.
+7. Si has cambiado el CSS o los JS, sube `version` en `_taller/web.json` y vuelve a ejecutarlo
+   para que los navegadores no sirvan la versión vieja.
+
+## Qué no hay que hacer
+
+- No usar el generador v5 (`generador-web-v5.zip`): saca el diseño antiguo.
+- No borrar `firma/index.html` (firma de correo): el taller no la toca.
+- Nada de puntos medios (·) en textos ni flechas pegadas a los enlaces: es lo que hace que una web parezca hecha por IA.
