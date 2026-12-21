@@ -188,7 +188,9 @@ def portada():
         href, ext = (f'/guias/{c["guia"]}', '') if c in con_guia else (TK, ' rel="noopener" target="_blank"')
         tarjetas += f'\n    <a class="m-tarjeta" href="{href}"{ext}><div class="m-foto"><img src="/img/portadas/{c["portada"] if c.get("portada") else c["guia"]}.webp" alt="{e(c.get("alt", ""))}" width="640" height="800" loading="lazy"></div><span class="m-tema">Capítulo {c["cap"]}</span><h3>{e(c["titulo"])}</h3></a>'
     sig = max(c['cap'] for c in SERIE) + 1
-    tarjetas += f'\n    <a class="m-tarjeta m-pronto" href="{TK}" rel="noopener" target="_blank"><div class="m-foto"><span>El capítulo {sig} sale pronto</span><small>@cuatro.duros en TikTok</small><img src="/img/dd-senala.webp?v={V}" alt="" width="200" height="196" loading="lazy"></div><span class="m-tema">Capítulo {sig}</span><h3>Sígueme en TikTok para verlo el primero</h3></a>'
+    # «Próximamente»: sin Don Duro; la última portada, desenfocada y oscurecida, de fondo
+    fondo = SERIE[-1].get('portada') or SERIE[-1].get('guia')
+    tarjetas += f'\n    <a class="m-tarjeta m-pronto" href="{TK}" rel="noopener" target="_blank"><div class="m-foto"><img src="/img/portadas/{fondo}.webp" alt="" width="640" height="800" loading="lazy"><div class="m-prox"><span>Próximamente</span><strong>Capítulo {sig}</strong><small>En TikTok, @cuatro.duros</small></div></div><span class="m-tema">Capítulo {sig}</span><h3>Sígueme en TikTok para verlo el primero</h3></a>'
 
     empieza = ''.join(f'\n      <li><a href="{h}"><span>{e(t)}<small>{e(sub)}</small></span></a></li>' for h, t, sub in CFG['empieza'])
 
