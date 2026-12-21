@@ -26,8 +26,10 @@ def e(s):
     return html.escape(s, quote=True)
 
 
-def leer(p):
-    return open(os.path.join(R, p), encoding='utf-8').read()
+def leer(p, crudo=False):
+    s = open(os.path.join(R, p), encoding='utf-8').read()
+    # el sello ?v= de las portadas lo pone sellar() al final; aquí se ignora para comparar
+    return s if crudo else re.sub(r'(/img/portadas/[\w-]+\.webp)\?v=[0-9a-f]+', r'\1', s)
 
 
 def escribir(p, s):
@@ -283,6 +285,19 @@ def avisos():
     return out
 
 
+# ---------- sello de las portadas: ?v=<huella> para que nadie vea una portada vieja en caché ----------
+def sellar(rel):
+    import hashlib
+    s = leer(rel, crudo=True)
+    def huella(m):
+        f = os.path.join(R, 'img', 'portadas', m.group(1) + '.webp')
+        if not os.path.exists(f): return m.group(0)
+        return f'/img/portadas/{m.group(1)}.webp?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}'
+    n = re.sub(r'/img/portadas/([\w-]+)\.webp(?:\?v=[0-9a-f]+)?', huella, s)
+    if n != s: escribir(rel, n); return True
+    return False
+
+
 if __name__ == '__main__':
     cambios = []
     for p in sorted(glob.glob(os.path.join(R, '**', '*.html'), recursive=True)):
@@ -290,6 +305,10 @@ if __name__ == '__main__':
         if rel.startswith(('firma/', '_taller/')): continue
         if pagina(rel): cambios.append(rel)
     if portada() and 'index.html' not in cambios: cambios.append('index.html')
+    for p in sorted(glob.glob(os.path.join(R, '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(p, R)
+        if rel.startswith(('firma/', '_taller/')): continue
+        if sellar(rel) and rel not in cambios: cambios.append(rel)
     print(f'{N} guías. Páginas cambiadas: {len(cambios)}')
     for c in cambios: print('  ', c)
     a = avisos()
