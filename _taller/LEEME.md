@@ -10,7 +10,11 @@ Sirve para que la web nueva no se rompa cuando se añade una guía.
 2. Añade su fila en `guias/index.html`, en su tema, con la cifra gancho en `<b>…</b>`.
 3. Añádela a `sitemap.xml` y a `js/guias.js`, que es lo que lee Don Duro para buscar.
 4. Crea su portada:
-   - con vídeo: `node _taller/portada/portada.js <slug> fotograma.png` (un fotograma de 1080 × 1920 del vídeo);
+   - con vídeo: `node _taller/portada/portada.js <slug> fotograma.png` (un fotograma de 1080 × 1920 del vídeo).
+     El fotograma NO es el 0: Don Duro saldría inclinado y cortado, como volando. Se usa uno del gancho con
+     Don Duro en reposo (manos relajadas, boca cerrada) y con Don Duro subido para que se le vean los pies, y centrado (el rig lo deja 40 px a la izquierda):
+     en el HTML del vídeo se añade `<style>#dd{left:145.25px!important;top:402px!important;transform:scale(.8);transform-origin:50% 0}</style>`
+     y se saca con `render.py ... --frame <segundo>`;
    - sin vídeo: `node _taller/portada/portada.js <slug>`.
 5. Si es un capítulo de «Tu primer sueldo», añádelo a `serie` en `_taller/web.json`
    (`guia`, `titulo`, `alt` y, si quieres, `titular`, `entradilla` y `video`).
