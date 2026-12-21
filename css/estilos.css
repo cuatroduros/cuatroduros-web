@@ -683,11 +683,15 @@ h1, h2, h3, .num { font-family: var(--t); font-stretch: 100%; font-weight: 800; 
 .m-tarjeta .m-tema { display: block; margin-top: 12px; }
 .m-tarjeta h3 { font-size: 18.5px; line-height: 1.22; margin-top: 4px; }
 .m-tarjeta:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
-.m-pronto .m-foto { position: relative; display: grid; place-items: center; align-content: start; gap: 10px; padding-top: 30%; background: #0E2419; }
-.m-pronto .m-foto span { font-weight: 800; font-size: 22px; color: #fff; text-align: center; padding: 0 24px; line-height: 1.2; }
-.m-pronto .m-foto small { color: var(--oro); font-weight: 700; font-size: 15px; }
-.m-pronto .m-foto img { position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 46%; height: auto; }
-.m-pronto:hover .m-foto img { transform: translateX(-50%); }
+.m-pronto .m-foto { position: relative; display: grid; place-items: center; background: var(--noche); }
+.m-pronto .m-foto img { position: absolute; inset: 0; filter: blur(16px) saturate(.6) brightness(.38); transform: scale(1.2); }
+.m-pronto:hover .m-foto img { transform: scale(1.2); }
+.m-pronto .m-foto::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(6,20,13,0) 0%, rgba(6,20,13,.55) 70%, rgba(6,20,13,.85) 100%); }
+.m-prox { position: relative; z-index: 1; display: grid; justify-items: center; gap: 12px; text-align: center; padding: 0 20px; }
+.m-prox span { display: flex; align-items: center; gap: 10px; color: var(--oro); font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.m-prox span::before, .m-prox span::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .6; }
+.m-prox strong { color: #fff; font-size: 34px; font-weight: 800; line-height: 1.05; }
+.m-prox small { color: rgba(255,255,255,.7); font-size: 13px; font-weight: 600; }
 
 .m-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .m-col h3 { font-size: 18px; padding-bottom: 8px; border-bottom: 3px solid var(--noche); display: flex; justify-content: space-between; align-items: baseline; }
