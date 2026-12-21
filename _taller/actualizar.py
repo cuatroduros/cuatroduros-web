@@ -29,7 +29,7 @@ def e(s):
 def leer(p, crudo=False):
     s = open(os.path.join(R, p), encoding='utf-8').read()
     # el sello ?v= de las portadas lo pone sellar() al final; aquí se ignora para comparar
-    return s if crudo else re.sub(r'(/img/portadas/[\w-]+\.webp)\?v=[0-9a-f]+', r'\1', s)
+    return s if crudo else re.sub(r'(/img/portadas/[\w-]+\.webp)\?v=[0-9a-f.]+', r'\1', s)
 
 
 def escribir(p, s):
@@ -135,7 +135,8 @@ def pagina(rel):
     s = re.sub(r'<footer class="(?:pie|m-pie)">.*?</footer>', lambda m: PIE, s, count=1, flags=re.S)
     s = s.replace('<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>',
                   '<link rel="preload" href="/fonts/franklin-normal-latin.woff2" as="font" type="font/woff2" crossorigin>')
-    s = re.sub(r'(\.(?:css|js|webp))\?v=[\d.]+', lambda m: f'{m.group(1)}?v={V}', s)
+    # las portadas llevan su propio sello (sellar); aquí solo el ?v= de versión del resto
+    s = re.sub(r'([\w/.-]*\.(?:css|js|webp))\?v=[\d.]+(?![0-9a-f])', lambda m: m.group(0) if '/portadas/' in m.group(1) else f'{m.group(1)}?v={V}', s)
     s = re.sub(r'<div class="meta">.*?</div>', lambda m: m.group(0).replace(' · Revisado', '<br>Revisado').replace(' · Actualizado', '<br>Actualizado').replace(' · ', ', '), s, flags=re.S)
     s = filas(s)
     if es_guia:
@@ -257,7 +258,7 @@ def portada():
 </div></section>
 
 <section class="m-caja m-detras-caja" aria-labelledby="h-detras"><div class="m-detras">
-  <img src="/img/dd-sorpresa.webp?v={V}" alt="Don Duro sorprendido" width="220" height="188" loading="lazy">
+  <img src="/img/dd-hola.webp?v={V}" alt="Don Duro saludando" width="220" height="256" loading="lazy">
   <div><h2 id="h-detras">Hola, soy Marcos. Don Duro es mi moneda.</h2><p>Empecé igual que tú: con el primer sueldo y sin saber por dónde. Explico el dinero en vídeos cortos y aquí dejo la guía completa, con la cifra exacta y la ley o la fuente de cada dato.</p></div>
   <div class="m-enl"><a class="m-oro" href="{TK}" rel="noopener" target="_blank">Ver los vídeos en TikTok</a><a href="/sobre-mi">Más sobre mí</a></div>
 </div></section>
