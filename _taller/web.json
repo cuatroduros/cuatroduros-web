@@ -12,7 +12,11 @@
   {"cap": 4, "titulo": "Paro con menos de un año: el subsidio desde 3 meses", "guia": "paro-poco-cotizado", "alt": "Portada del vídeo: ¿menos de 1 año trabajado? 570 € al mes",
    "titular": "¿Menos de un año trabajado? Con 3 meses ya puedes cobrar 570 € al mes",
    "entradilla": "Los requisitos, cuántos meses te tocan, cómo contar tus días en la vida laboral y cómo pedirlo en 15 días hábiles sin perder ni uno.",
-   "video": "¿Paro con menos de un año trabajado?"}
+   "video": "¿Paro con menos de un año trabajado?"},
+  {"cap": 5, "titulo": "Baja médica: cuándo cobras y cuánto", "guia": "baja-medica", "alt": "Portada del vídeo: baja en tu primer trabajo, 180 días cotizados",
+   "titular": "¿Te pones malo en tu primer trabajo? Sin 180 días cotizados, la baja no se paga",
+   "entradilla": "Cuánto cobras cada día de baja, quién te paga, un ejemplo con números y lo que cambió el 1 de diciembre.",
+   "video": "¿Te pones malo en tu primer trabajo?"}
  ],
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
