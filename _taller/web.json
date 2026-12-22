@@ -16,7 +16,11 @@
   {"cap": 5, "titulo": "Baja médica: cuándo la cobras y cuánto", "guia": "baja-medica", "alt": "Portada del vídeo: ¿te pones malo en tu primer trabajo? 0 € de baja si no tienes 180 días cotizados",
    "titular": "¿Te pones malo en tu primer trabajo? Sin 180 días cotizados, la baja puede salir a 0 €",
    "entradilla": "Cuándo cobras la baja, cuánto (0, 60 y 75 %), quién te la paga y el cambio del 1 de diciembre: ahora cuenta tu nómina de hace dos meses.",
-   "video": "¿Baja médica en tu primer trabajo?"}
+   "video": "¿Baja médica en tu primer trabajo?"},
+  {"cap": 6, "titulo": "Finiquito si te vas tú: qué te deben y cuándo avisar", "guia": "finiquito-baja-voluntaria", "alt": "Portada del vídeo: irte sin avisar puede costarte 750 € menos",
+   "titular": "¿Dejas tu trabajo? Irte sin avisar puede costarte 750 € del finiquito",
+   "entradilla": "Qué te deben si te vas tú, con cuántos días avisar, cuánto te pueden descontar y por qué los tres primeros meses en el trabajo nuevo son clave para el paro.",
+   "video": "El finiquito si te vas tú"}
  ],
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
