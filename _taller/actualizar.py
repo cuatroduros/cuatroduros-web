@@ -5,18 +5,23 @@
 
 Hace:
   - cabecera, temas y pie iguales en todas las páginas (salvo firma/);
-  - cuenta las guías de guias/index.html y pone la cifra en el buscador y la portada;
+  - cuenta las guías de guias/index.html y pone la cifra en la portada (en ninguna otra página:
+    si va en la cabecera, cada guía nueva cambia toda la web y los PR chocan entre sí);
+  - deja una guía por línea en guias/index.html y js/guias.js, por lo mismo;
   - pone la portada (img/portadas/<slug>.webp) en cada fila de guía que la tenga;
   - en cada guía: el tema encima del título y el lateral (vídeo + «¿Te queda una duda?»);
   - rehace la portada (index.html) con _taller/web.json: la guía de apertura es
     el último capítulo de la serie que tiene guía, y la serie se pinta sola;
+  - en la cabecera de cada página: título corto, imagen al compartir y datos
+    estructurados para Google (función seo), y la fecha de revisión en sitemap.xml;
   - avisa de lo que falte (portada, sitemap, buscador de Don Duro).
 """
-import glob, html, json, os, re, sys
+import glob, html, json, os, re, subprocess, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(R, '_taller', 'web.json'), encoding='utf-8'))
 V = CFG['version']
+VC = CFG.get('version_css', V)
 TK = 'https://www.tiktok.com/@cuatro.duros'
 IG = 'https://www.instagram.com/cuatro.duros/'
 YT = 'https://www.youtube.com/@cuatrodurosweb'
@@ -72,7 +77,7 @@ def cabecera(busca, actual):
         return f'<a href="{href}"{cur}>{txt}</a>'
     f = ''
     if busca:
-        f = f'<form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Busca en las {N} guías"><button type="submit">Buscar</button></form>'
+        f = f'<form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Busca en las guías"><button type="submit">Buscar</button></form>'
     return f'''<header class="m-cab"><div class="m-caja">
   <a class="m-marca" href="/" aria-label="Cuatro Duros, inicio"><img src="/img/avatar.webp?v={V}" alt="" width="34" height="34">Cuatro Duros</a>
   {f}
@@ -87,7 +92,7 @@ PIE = f'''<footer class="m-pie"><div class="m-caja">
   <div><a class="m-marca" href="/" aria-label="Cuatro Duros, inicio"><img src="/img/avatar.webp?v={V}" alt="" width="34" height="34">Cuatro Duros</a>
   <p>Finanzas personales para quien empieza con poco. Divulgación, no asesoramiento financiero personalizado. Si un enlace es de afiliado, lo indico siempre.</p></div>
   <div><h2>Temas</h2><ul><li><a href="/guias/#primer-sueldo">Primer sueldo</a></li><li><a href="/guias/#bancos">Bancos</a></li><li><a href="/guias/#ahorrar">Ahorrar</a></li><li><a href="/guias/#invertir">Invertir</a></li><li><a href="/guias/">Todas las guías</a></li></ul></div>
-  <div><h2>Herramientas</h2><ul><li><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a></li><li><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a></li><li><a href="/herramientas/alquiler-y-sueldo">Alquiler y sueldo</a></li><li><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></li></ul></div>
+  <div><h2>Herramientas</h2><ul><li><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a></li><li><a href="/herramientas/calculadora-sueldo-neto">Sueldo neto</a></li><li><a href="/herramientas/calculadora-finiquito">Finiquito</a></li><li><a href="/herramientas/calculadora-paro">Paro</a></li><li><a href="/herramientas/ahorro-movil">Ahorro en el móvil</a></li><li><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a></li><li><a href="/herramientas/alquiler-y-sueldo">Alquiler y sueldo</a></li><li><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></li></ul></div>
   <div><h2>Cuatro Duros</h2><ul><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tiktok">Vídeos</a></li><li><a href="/#pide">Pídeme un vídeo</a></li></ul></div>
   <div><h2>Síguenos</h2><ul><li><a href="{TK}" rel="noopener" target="_blank">TikTok</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram</a></li><li><a href="{YT}" rel="noopener" target="_blank">YouTube</a></li></ul></div>
   <div class="m-legal"><span>© 2026 Cuatro Duros</span><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
@@ -137,6 +142,7 @@ def pagina(rel):
                   '<link rel="preload" href="/fonts/franklin-normal-latin.woff2" as="font" type="font/woff2" crossorigin>')
     # las portadas llevan su propio sello (sellar); aquí solo el ?v= de versión del resto
     s = re.sub(r'([\w/.-]*\.(?:css|js|webp))\?v=[\d.]+(?![0-9a-f])', lambda m: m.group(0) if '/portadas/' in m.group(1) else f'{m.group(1)}?v={V}', s)
+    s = re.sub(r'(/css/estilos\.css)\?v=[\d.]+', rf'\g<1>?v={VC}', s)
     s = re.sub(r'<div class="meta">.*?</div>', lambda m: m.group(0).replace(' · Revisado', '<br>Revisado').replace(' · Actualizado', '<br>Actualizado').replace(' · ', ', '), s, flags=re.S)
     s = filas(s)
     if es_guia:
@@ -173,11 +179,16 @@ def portada():
     pv = re.search(r'<div class="pv">.*?</div>\s*</div>', s, re.S).group(0)
     con_guia = [c for c in SERIE if c.get('guia') and os.path.exists(os.path.join(R, 'guias', c['guia'] + '.html'))]
     lead = con_guia[-1]
+    tema_lead = f'Tu primer sueldo, capítulo {lead["cap"]}'
+    rel = [c['guia'] for c in reversed(con_guia[:-1])] + CFG.get('relacionadas_fijas', [])
+    # «apertura» en web.json: abre la portada con otra guía (p. ej. el vídeo de eSIM de la semana)
+    ap = CFG.get('apertura')
+    if ap and os.path.exists(os.path.join(R, 'guias', ap['guia'] + '.html')):
+        lead, tema_lead, rel = ap, ap['tema'], ap.get('relacionadas', []) + [c['guia'] for c in reversed(con_guia)]
     lg = GS[lead['guia']]
     ld = datos_guia(lead['guia'])
     titular = lead.get('titular') or ld['h1']
     entradilla = lead.get('entradilla') or ld['desc']
-    rel = [c['guia'] for c in reversed(con_guia[:-1])] + CFG.get('relacionadas_fijas', [])
     rel = [r for r in rel if r in GS][:2]
     rel_html = ''.join(f'<li><a href="{GS[r]["href"]}">{e(corto(GS[r]))}{"" if corto(GS[r]).endswith("?") else ":"} <b>{e(GS[r]["cifra"])}</b> {e(GS[r]["resto"])}</a></li>' for r in rel)
     vid = '<span class="m-vid">Con vídeo</span>' if lead.get('video') else ''
@@ -215,7 +226,7 @@ def portada():
   <article class="m-lead">
     <a class="m-foto" href="{lg["href"]}"><img src="/img/portadas/{foto_lead}.webp" alt="{e(lead.get("alt", ""))}" width="640" height="800"></a>
     <div>
-      <span class="m-tema">Tu primer sueldo, capítulo {lead["cap"]}</span>
+      <span class="m-tema">{e(tema_lead)}</span>
       <h2 class="m-lead-tit"><a href="{lg["href"]}">{e(titular)}</a></h2>
       <p class="m-dek">{e(entradilla)}</p>
       <p class="m-meta"><span>Por Marcos</span>{fecha}<span>{e(lg["min"])}</span>{vid}</p>
@@ -252,10 +263,10 @@ def portada():
 <section class="m-bloque" aria-labelledby="h-util"><div class="m-caja">
   <div class="m-bloque-cab"><div><h2 id="h-util">Haz tus cuentas</h2><p>Gratis y sin registrarte.</p></div><a href="/herramientas/">Todas las calculadoras</a></div>
   <div class="m-utiles">
-    <a class="m-util" href="/comparativas/cuentas-estudiantes"><span class="m-tipo">Comparativa</span><h3>Cuentas para estudiantes y jóvenes</h3><p>5 cuentas sin mantenimiento ni nómina.</p><span class="m-usar">Ver la comparativa</span></a>
-    <a class="m-util" href="/herramientas/alquiler-y-sueldo"><span class="m-tipo">Calculadora</span><h3>¿Cuánto tienes que cobrar para pagar el alquiler?</h3><p>Con la regla del 30 %.</p><span class="m-usar">Calcular</span></a>
-    <a class="m-util" href="/herramientas/calculadora-interes-compuesto"><span class="m-tipo">Calculadora</span><h3>Interés compuesto</h3><p>Lo que crece lo que ahorras cada mes.</p><span class="m-usar">Calcular</span></a>
-    <a class="m-util" href="/checklist-primera-nomina"><span class="m-tipo">Checklist</span><h3>Tu primer sueldo, punto por punto</h3><p>Lo que revisar en tu primera nómina.</p><span class="m-usar">Abrir la checklist</span></a>
+    <a class="m-util" href="/herramientas/calculadora-sueldo-neto"><span class="m-tipo">Calculadora</span><h3>¿Cuánto te llega de tu sueldo en 2027?</h3><p>De bruto a neto, con el IRPF nuevo.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-finiquito"><span class="m-tipo">Calculadora</span><h3>¿Cuánto te deben de finiquito?</h3><p>Si te vas, te echan o se acaba tu contrato.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-paro"><span class="m-tipo">Calculadora</span><h3>¿Cuánto cobrarías de paro?</h3><p>La cantidad al mes y cuántos meses.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/ahorro-movil"><span class="m-tipo">Calculadora</span><h3>¿Cuánto ahorras si cambias de compañía de móvil?</h3><p>Con tarifas baratas y sin permanencia.</p><span class="m-usar">Calcular</span></a>
   </div>
 </div></section>
 
@@ -270,6 +281,98 @@ def portada():
         escribir('index.html', s2)
         return True
     return False
+
+
+# ---------- buscadores: título, imagen al compartir, datos estructurados y sitemap ----------
+WEB = 'https://cuatroduros.es'
+MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+EDITOR = {'@type': 'Organization', '@id': WEB + '/#org', 'name': 'Cuatro Duros', 'url': WEB + '/',
+          'logo': WEB + '/img/avatar.webp', 'sameAs': [TK, IG, YT]}
+
+
+def fecha_iso(s):
+    """Fecha de la línea «Revisado el 23 de diciembre de 2026» de la página, o ''."""
+    m = re.search(r'(?:Revisado|Actualizado|Publicado) el (\d{1,2}) de (\w+) de (\d{4})', s)
+    return f'{m.group(3)}-{MESES.index(m.group(2)) + 1:02d}-{int(m.group(1)):02d}' if m and m.group(2) in MESES else ''
+
+
+def primera_fecha(rel, revisada):
+    """Día en que la página entró en el repositorio (o el de revisión, si es anterior)."""
+    r = subprocess.run(['git', '-C', R, 'log', '--diff-filter=A', '--format=%as', '--', rel], capture_output=True, text=True)
+    return min([d for d in r.stdout.split()[-1:] + [revisada] if d], default='')
+
+
+def seo(rel):
+    s0 = s = leer(rel)
+    if re.search(r'<meta name="robots" content="[^"]*noindex', s): return False
+    # Google ya enseña el nombre del sitio aparte: en los títulos largos sobra
+    def titulo(m):
+        t = m.group(2)
+        return m.group(1) + (t.removesuffix(' — Cuatro Duros') if len(html.unescape(t)) > 60 else t) + m.group(3)
+    s = re.sub(r'(<title>)(.*?)(</title>)', titulo, s, count=1)
+    s = re.sub(r'(<meta property="og:title" content=")([^"]*)(")', titulo, s, count=1)
+    url = re.search(r'<link rel="canonical" href="([^"]+)"', s).group(1)
+    desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', s).group(1))
+    h1 = html.unescape(re.sub('<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S).group(1))).strip()
+    slug = os.path.basename(rel)[:-5]
+    es_guia = rel.startswith('guias/') and slug != 'index'
+    img = f'{WEB}/img/portadas/{slug}.webp' if hay_portada(slug) else ''
+    antes = re.search(r'"datePublished": ?"([\d-]+)', s)
+    s = re.sub(r'<!-- seo -->.*?<!-- /seo -->\n', '', s, flags=re.S)
+    s = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema\.org", "@type": "Article".*?</script>\n', '', s, flags=re.S)
+    s = re.sub(r'<meta property="og:type" content="[^"]*">', f'<meta property="og:type" content="{"article" if es_guia else "website"}">', s)
+    grafo = []
+    if es_guia:
+        rev = fecha_iso(s)
+        pub = antes.group(1) if antes else primera_fecha(rel, rev)
+        art = {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': pub, 'dateModified': max(rev, pub),
+               'author': {'@type': 'Person', 'name': 'Marcos', 'url': WEB + '/sobre-mi'}, 'publisher': EDITOR,
+               'image': img, 'mainEntityOfPage': url, 'inLanguage': 'es'}
+        grafo.append({k: v for k, v in art.items() if v})
+    elif rel.startswith('herramientas/') and slug != 'index':
+        grafo.append({'@type': 'WebApplication', 'name': h1, 'description': desc, 'url': url, 'applicationCategory': 'FinanceApplication',
+                      'operatingSystem': 'Web', 'inLanguage': 'es', 'isAccessibleForFree': True, 'publisher': EDITOR})
+    elif rel == 'index.html':
+        grafo += [{'@type': 'WebSite', '@id': WEB + '/#web', 'name': 'Cuatro Duros', 'alternateName': 'cuatroduros.es', 'url': WEB + '/', 'inLanguage': 'es', 'publisher': {'@id': EDITOR['@id']}}, EDITOR]
+    if es_guia or (rel.startswith('herramientas/') and slug != 'index'):
+        padre = ('Guías', '/guias/') if es_guia else ('Calculadoras', '/herramientas/')
+        grafo.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': WEB + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': padre[0], 'item': WEB + padre[1]},
+            {'@type': 'ListItem', 'position': 3, 'name': h1}]})
+    b = '<!-- seo -->\n<meta name="robots" content="max-image-preview:large">\n<meta property="og:site_name" content="Cuatro Duros">\n<meta property="og:locale" content="es_ES">\n'
+    if img: b += f'<meta property="og:image" content="{img}">\n<meta property="og:image:width" content="640">\n<meta property="og:image:height" content="800">\n<meta name="twitter:card" content="summary_large_image">\n'
+    if grafo: b += '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': grafo}, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+    s = s.replace('</head>', b + '<!-- /seo -->\n</head>', 1)
+    if s != s0:
+        escribir(rel, s)
+        return True
+    return False
+
+
+def fechas_sitemap():
+    def linea(m):
+        ruta = m.group(1)[len(WEB) + 1:]
+        f = os.path.join(R, ruta + '.html')
+        d = fecha_iso(open(f, encoding='utf-8').read()) if ruta and os.path.isfile(f) else ''
+        return f'<url><loc>{m.group(1)}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '') + '</url>'
+    s = leer('sitemap.xml')
+    n = re.sub(r'<url><loc>([^<]+)</loc>(?:<lastmod>[^<]*</lastmod>)?</url>', linea, s)
+    if n != s: escribir('sitemap.xml', n)
+
+
+# ---------- una guía por línea: dos PR que añaden guías distintas no tocan la misma línea ----------
+def una_por_linea():
+    out = []
+    s = leer('guias/index.html', crudo=True)
+    n = s.replace('</li><li><a class="g-fila"', '</li>\n<li><a class="g-fila"')
+    if n != s: escribir('guias/index.html', n); out.append('guias/index.html')
+    s = leer('js/guias.js')
+    m = re.match(r'window\.GUIAS\s*=\s*', s)
+    lista, fin = json.JSONDecoder().raw_decode(s, m.end())
+    n = 'window.GUIAS=[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in lista) + '\n]' + s[fin:]
+    if n != s: escribir('js/guias.js', n); out.append('js/guias.js')
+    return out
 
 
 # ---------- comprobaciones ----------
@@ -311,7 +414,10 @@ if __name__ == '__main__':
     for p in sorted(glob.glob(os.path.join(R, '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, R)
         if rel.startswith(('firma/', '_taller/')): continue
+        if seo(rel) and rel not in cambios: cambios.append(rel)
         if sellar(rel) and rel not in cambios: cambios.append(rel)
+    fechas_sitemap()
+    cambios += [x for x in una_por_linea() if x not in cambios]
     print(f'{N} guías. Páginas cambiadas: {len(cambios)}')
     for c in cambios: print('  ', c)
     a = avisos()

@@ -1,0 +1,23 @@
+/* Recuadro de oferta con código: solo se carga en las páginas que recomiendan un producto afiliado. */
+.oferta{border:1px solid var(--linea);border-left:4px solid var(--oro);border-radius:14px;background:#fff;padding:18px 20px;margin:0 0 30px;max-width:720px}
+.articulo .oferta p{margin:0;font-size:16.5px;line-height:1.5}
+.articulo .oferta .oferta-publi{font-size:13.5px;color:var(--gris);margin-bottom:8px}
+.articulo .oferta .oferta-tit{font:800 20px/1.25 var(--t);font-stretch:108%;color:var(--tinta);margin-bottom:12px}
+.oferta-cod{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--hueso);border-radius:10px;padding:10px 10px 10px 16px;margin:0 0 12px}
+.oferta-cod b{font:800 20px/1.1 var(--t);letter-spacing:.02em;color:var(--tinta);user-select:all}
+.oferta-cod span{display:block;font-size:14px;line-height:1.3;color:var(--gris)}
+.oferta-cod button{flex:none;font:650 15px/1 var(--x);min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea);cursor:pointer}
+.oferta-cod button:hover{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.oferta .boton{width:100%;justify-content:center;text-align:center;min-height:52px}
+.articulo .oferta a.boton{text-decoration:none}
+.articulo .oferta .oferta-nota{font-size:14.5px;color:var(--gris);margin-top:12px}
+.destinos{list-style:none;padding:0!important;margin:0 0 24px!important;border-top:1px solid var(--linea)}
+.articulo .destinos li{margin:0;border-bottom:1px solid var(--linea);padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.destinos strong{display:block;font:800 19px/1.2 var(--t)}
+.destinos span{display:block;font-size:15.5px;line-height:1.45;color:var(--gris)}
+.destinos .boton{flex:none;font-size:15px;padding:0 18px;min-height:44px;text-decoration:none}
+.articulo:has(.oferta) .entradilla{margin-bottom:18px}
+.articulo:has(.oferta)>.meta{margin-bottom:20px;padding:10px 0}
+.guia-texto{min-width:0}
+@media(max-width:980px){.guia-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.tabla-simple th,.tabla-simple td{padding-left:12px;padding-right:8px;font-size:15px}}
