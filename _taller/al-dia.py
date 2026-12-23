@@ -46,8 +46,10 @@ def unir(f, base, rama):
     """Une a tres bandas los cambios a mano del PR en una página que ya existe. Devuelve si ha salido limpio."""
     with tempfile.TemporaryDirectory() as d:
         rutas = []
-        sello = lambda s: re.sub(r'\?v=[0-9a-f.]+', '', s)
-        actual = sello(ver(MAIN, f))
+        actual = ver(MAIN, f)
+        sellos = dict(re.findall(r'(/[\w./-]+)\?v=([0-9a-f.]+)', actual))
+        # los sellos ?v= de main, en las tres versiones: ni chocan ni se pierden
+        sello = lambda s: re.sub(r'(/[\w./-]+)\?v=([0-9a-f.]+)', lambda m: f'{m[1]}?v={sellos.get(m[1], m[2])}', s)
         cab = lambda s: re.search(r'<header class="m-cab">.*?</header>', s, re.S)
         seo = lambda s: re.search(r'<!-- seo -->.*?<!-- /seo -->\n', s, re.S)
         for n, s in (('main', actual), ('base', sello(ver(base, f))), ('pr', sello(ver(rama, f)))):
