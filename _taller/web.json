@@ -17,7 +17,11 @@
   {"cap": 5, "titulo": "Baja médica: cuándo la cobras y cuánto", "guia": "baja-medica", "alt": "Portada del vídeo: ¿te pones malo en tu primer trabajo? 0 € de baja si no tienes 180 días cotizados",
    "titular": "¿Te pones malo en tu primer trabajo? Sin 180 días cotizados, la baja puede salir a 0 €",
    "entradilla": "Cuándo cobras la baja, cuánto (0, 60 y 75 %), quién te la paga y el cambio del 1 de diciembre: ahora cuenta tu nómina de hace dos meses.",
-   "video": "¿Baja médica en tu primer trabajo?"}
+   "video": "¿Baja médica en tu primer trabajo?"},
+  {"cap": 7, "titulo": "Nómina de enero: por qué te pueden quitar menos IRPF", "guia": "nomina-enero-2027-irpf", "alt": "Portada del vídeo: tu nómina de enero, menos IRPF si cobras menos de 23.171 € brutos al año",
+   "titular": "¿Cobras menos de 23.171 € al año? Tu nómina de enero puede traer menos IRPF",
+   "entradilla": "Cuánto baja la retención según tu sueldo, por qué a los contratos cortos les quitan un 2 % y cómo evitar el susto en la renta si tienes dos trabajos.",
+   "video": "Tu nómina de enero: menos IRPF"}
  ],
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
