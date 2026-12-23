@@ -805,7 +805,10 @@ details.indice a.on { color: var(--m-verde-osc); box-shadow: inset 3px 0 0 var(-
   .guia-lado { position: static; display: contents; }
   .guia-lado .m-lado-caja, .guia-lado .m-duda { order: 3; margin-top: 28px; }
   .guia-grid > .guia-texto { order: 2; }
-  .guia-grid { display: flex; flex-direction: column; }
+  .guia-grid { display: flex; flex-direction: column; align-items: stretch; }
+  .articulo .tabla-simple td, .articulo .tabla-simple th { padding-left: 8px; padding-right: 8px; font-size: 13.5px; }
+  .articulo .tabla-simple td:first-child, .articulo .tabla-simple th:first-child { padding-left: 14px; }
+  .articulo .tabla-simple td:last-child, .articulo .tabla-simple th:last-child { padding-right: 14px; }
   details.indice summary { border-bottom: 0; padding: 14px 0; }
   details.indice { border: 1px solid var(--m-linea); border-radius: 6px; padding: 0 16px; margin: 4px 0 18px; order: 1; }
 }
@@ -833,8 +836,8 @@ details.indice a.on { color: var(--m-verde-osc); box-shadow: inset 3px 0 0 var(-
   .m-chips button:nth-child(n+4) { display: none; }
   .m-apertura { padding-top: 18px; }
   .m-lead { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .m-lead .m-foto { aspect-ratio: 4 / 3; }
-  .m-lead .m-foto img { object-position: 50% 12%; }
+  /* la portada, entera (4:5): recortada, Don Duro sale cortado */
+  .m-lead .m-foto { aspect-ratio: 4 / 5; width: 100%; max-width: 440px; }
   .m-lead-tit { font-size: 27px; }
   .m-dek { font-size: 17.5px; }
   .m-serie { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-right: calc(var(--m-m) * -1); padding-right: var(--m-m); }
