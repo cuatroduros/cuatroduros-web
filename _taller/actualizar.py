@@ -177,11 +177,16 @@ def portada():
     pv = re.search(r'<div class="pv">.*?</div>\s*</div>', s, re.S).group(0)
     con_guia = [c for c in SERIE if c.get('guia') and os.path.exists(os.path.join(R, 'guias', c['guia'] + '.html'))]
     lead = con_guia[-1]
+    tema_lead = f'Tu primer sueldo, capítulo {lead["cap"]}'
+    rel = [c['guia'] for c in reversed(con_guia[:-1])] + CFG.get('relacionadas_fijas', [])
+    # «apertura» en web.json: abre la portada con otra guía (p. ej. el vídeo de eSIM de la semana)
+    ap = CFG.get('apertura')
+    if ap and os.path.exists(os.path.join(R, 'guias', ap['guia'] + '.html')):
+        lead, tema_lead, rel = ap, ap['tema'], ap.get('relacionadas', []) + [c['guia'] for c in reversed(con_guia)]
     lg = GS[lead['guia']]
     ld = datos_guia(lead['guia'])
     titular = lead.get('titular') or ld['h1']
     entradilla = lead.get('entradilla') or ld['desc']
-    rel = [c['guia'] for c in reversed(con_guia[:-1])] + CFG.get('relacionadas_fijas', [])
     rel = [r for r in rel if r in GS][:2]
     rel_html = ''.join(f'<li><a href="{GS[r]["href"]}">{e(corto(GS[r]))}{"" if corto(GS[r]).endswith("?") else ":"} <b>{e(GS[r]["cifra"])}</b> {e(GS[r]["resto"])}</a></li>' for r in rel)
     vid = '<span class="m-vid">Con vídeo</span>' if lead.get('video') else ''
@@ -219,7 +224,7 @@ def portada():
   <article class="m-lead">
     <a class="m-foto" href="{lg["href"]}"><img src="/img/portadas/{foto_lead}.webp" alt="{e(lead.get("alt", ""))}" width="640" height="800"></a>
     <div>
-      <span class="m-tema">Tu primer sueldo, capítulo {lead["cap"]}</span>
+      <span class="m-tema">{e(tema_lead)}</span>
       <h2 class="m-lead-tit"><a href="{lg["href"]}">{e(titular)}</a></h2>
       <p class="m-dek">{e(entradilla)}</p>
       <p class="m-meta"><span>Por Marcos</span>{fecha}<span>{e(lg["min"])}</span>{vid}</p>
