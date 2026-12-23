@@ -1,6 +1,6 @@
 {
  "version": "6.1",
- "version_css": "6.2",
+ "version_css": "6.3",
  "serie": [
   {"cap": 1, "titulo": "Contrato de Navidad: lo que te deben cuando acaba", "guia": null, "portada": "video-contrato-navidad", "alt": "Portada: contrato de Navidad, al acabar te deben más de 140 €"},
   {"cap": 2, "titulo": "Periodo de prueba: cuánto dura y cuándo no vale", "guia": "periodo-de-prueba", "alt": "Portada: el periodo de prueba cambió, ahora 2 meses como máximo",
@@ -29,8 +29,8 @@
  ],
  "temas": [
   ["primer-sueldo", "Primer sueldo", ["tramos-irpf-si-gano-mas-pago-mas", "como-hacer-la-declaracion-de-la-renta", "primera-nomina"]],
-  ["bancos", "Bancos", ["cuentas-remuneradas-jovenes", "evitar-comisiones-banco", "cuenta-joven-hasta-que-edad"]],
-  ["ahorrar", "Ahorrar", ["roaming-fuera-ue-esim", "cuanto-pagar-de-movil", "cuanto-cuesta-salir-de-fiesta"]],
+  ["bancos", "Bancos", ["donde-cobrar-primera-nomina", "cuentas-remuneradas-jovenes", "evitar-comisiones-banco"]],
+  ["ahorrar", "Ahorrar", ["bono-alquiler-joven", "cuanto-pagar-de-movil", "roaming-fuera-ue-esim"]],
   ["invertir", "Invertir", ["invertir-50-euros-al-mes-desde-los-18", "plan-pensiones-o-fondo-indexado", "mejores-brokers-empezar-invertir"]]
  ]
 }
