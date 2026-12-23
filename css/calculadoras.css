@@ -18,10 +18,11 @@
 .k select{width:100%;height:52px;border:1.5px solid #C9D0CA;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23121A16' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") right 14px center/16px no-repeat;-webkit-appearance:none;appearance:none;padding:0 40px 0 14px;color:var(--tinta);font:600 16px/1.2 var(--x);text-overflow:ellipsis}
 .k-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
 .k-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:1.5px solid #C9D0CA;border-radius:10px;overflow:hidden;background:#fff}
-.k .k-seg label{position:relative;margin:0;font-weight:600}
+.k .k-seg label{display:grid;position:relative;margin:0;font-weight:600}
 .k-seg label+label{border-left:1.5px solid #C9D0CA}
 .k-seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .k-seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 8px;font-size:15px;line-height:1.25;color:var(--tinta)}
+.k-seg b{font-weight:inherit}
 .k-seg input:checked+span{background:var(--noche);color:#fff}
 .k-seg input:focus-visible+span{outline:2px solid var(--oro-osc);outline-offset:-4px;border-radius:8px}
 .k-form details{border-top:1px solid var(--linea);padding-top:16px}
@@ -48,6 +49,7 @@
 .k-bien{background:#E9F3EC}
 .k-pie{margin:16px 0 0;color:var(--gris);font-size:13.5px;line-height:1.5}
 .articulo .tabla-num td,.articulo .tabla-num th{text-align:right;font-variant-numeric:tabular-nums}
+.articulo .tabla-prieta th:last-child{text-align:right}
 .articulo .tabla-num td:first-child,.articulo .tabla-num th:first-child{text-align:left}
 @media (max-width:900px){.k-w{grid-template-columns:minmax(0,1fr);max-width:620px;padding:22px 16px 32px;gap:16px}.k-recibo{position:static}.k-form,.k-recibo{padding:20px}}
 @media (max-width:420px){.articulo .tabla-prieta td,.articulo .tabla-prieta th{font-size:13px;padding-left:9px;padding-right:9px}.k-seg span{font-size:14px;padding:6px 5px}.k-dos{gap:10px}.k-campo{padding:0 12px}.k-campo input[type=date]{font-size:15px}.articulo .tabla-num td,.articulo .tabla-num th{font-size:13px;padding-left:6px;padding-right:6px}.articulo .tabla-num td:first-child,.articulo .tabla-num th:first-child{padding-left:12px}.articulo .tabla-num td:last-child,.articulo .tabla-num th:last-child{padding-right:12px}}
