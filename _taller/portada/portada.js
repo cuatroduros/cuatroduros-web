@@ -7,6 +7,8 @@ const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const R = path.resolve(__dirname, '..', '..');
 const [slug, frame] = process.argv.slice(2);
+// Temas serios: Don Duro sale con cara de sorpresa, nunca riéndose.
+const SERIAS = ['cuanto-cuesta-rescate-montana'];
 if (!slug) { console.log('Uso: node _taller/portada/portada.js <slug> [fotograma.png]'); process.exit(1); }
 const salida = path.join(R, 'img', 'portadas', slug + '.webp');
 
@@ -41,7 +43,7 @@ const salida = path.join(R, 'img', 'portadas', slug + '.webp');
       while ((n.scrollWidth > 552 || n.getBoundingClientRect().height > 130) && z > 56) { z -= 4; n.style.setProperty('--z', z + 'px'); }
       const tt = document.getElementById('t'); let tz = 44; tt.style.setProperty('--tz', tz + 'px');
       while (tt.getBoundingClientRect().height > 150 && tz > 30) { tz -= 2; tt.style.setProperty('--tz', tz + 'px'); }
-    }, { t, g, otra: slug.length % 3 === 1 });
+    }, { t, g, otra: slug.length % 3 === 1 || SERIAS.includes(slug) });
     const bajo = await pg.evaluate(() => document.querySelector('.s').getBoundingClientRect().bottom);
     if (bajo > 520) console.log('AVISO: el texto baja hasta ' + Math.round(bajo) + ' px y puede tocar a Don Duro. Acorta la cifra o el texto en guias/index.html.');
     png = await pg.screenshot();
