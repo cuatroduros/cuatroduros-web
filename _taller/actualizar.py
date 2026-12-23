@@ -5,7 +5,9 @@
 
 Hace:
   - cabecera, temas y pie iguales en todas las páginas (salvo firma/);
-  - cuenta las guías de guias/index.html y pone la cifra en el buscador y la portada;
+  - cuenta las guías de guias/index.html y pone la cifra en la portada (en ninguna otra página:
+    si va en la cabecera, cada guía nueva cambia toda la web y los PR chocan entre sí);
+  - deja una guía por línea en guias/index.html y js/guias.js, por lo mismo;
   - pone la portada (img/portadas/<slug>.webp) en cada fila de guía que la tenga;
   - en cada guía: el tema encima del título y el lateral (vídeo + «¿Te queda una duda?»);
   - rehace la portada (index.html) con _taller/web.json: la guía de apertura es
@@ -75,7 +77,7 @@ def cabecera(busca, actual):
         return f'<a href="{href}"{cur}>{txt}</a>'
     f = ''
     if busca:
-        f = f'<form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Busca en las {N} guías"><button type="submit">Buscar</button></form>'
+        f = f'<form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Busca en las guías"><button type="submit">Buscar</button></form>'
     return f'''<header class="m-cab"><div class="m-caja">
   <a class="m-marca" href="/" aria-label="Cuatro Duros, inicio"><img src="/img/avatar.webp?v={V}" alt="" width="34" height="34">Cuatro Duros</a>
   {f}
@@ -359,6 +361,20 @@ def fechas_sitemap():
     if n != s: escribir('sitemap.xml', n)
 
 
+# ---------- una guía por línea: dos PR que añaden guías distintas no tocan la misma línea ----------
+def una_por_linea():
+    out = []
+    s = leer('guias/index.html', crudo=True)
+    n = s.replace('</li><li><a class="g-fila"', '</li>\n<li><a class="g-fila"')
+    if n != s: escribir('guias/index.html', n); out.append('guias/index.html')
+    s = leer('js/guias.js')
+    m = re.match(r'window\.GUIAS\s*=\s*', s)
+    lista, fin = json.JSONDecoder().raw_decode(s, m.end())
+    n = 'window.GUIAS=[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in lista) + '\n]' + s[fin:]
+    if n != s: escribir('js/guias.js', n); out.append('js/guias.js')
+    return out
+
+
 # ---------- comprobaciones ----------
 def avisos():
     out = []
@@ -401,6 +417,7 @@ if __name__ == '__main__':
         if seo(rel) and rel not in cambios: cambios.append(rel)
         if sellar(rel) and rel not in cambios: cambios.append(rel)
     fechas_sitemap()
+    cambios += [x for x in una_por_linea() if x not in cambios]
     print(f'{N} guías. Páginas cambiadas: {len(cambios)}')
     for c in cambios: print('  ', c)
     a = avisos()
