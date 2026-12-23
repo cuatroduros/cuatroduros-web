@@ -5,7 +5,9 @@
 
 Hace:
   - cabecera, temas y pie iguales en todas las páginas (salvo firma/);
-  - cuenta las guías de guias/index.html y pone la cifra en el buscador y la portada;
+  - cuenta las guías de guias/index.html y pone la cifra en la portada (en ninguna otra página:
+    si va en la cabecera, cada guía nueva cambia toda la web y los PR chocan entre sí);
+  - deja una guía por línea en guias/index.html y js/guias.js, por lo mismo;
   - pone la portada (img/portadas/<slug>.webp) en cada fila de guía que la tenga;
   - en cada guía: el tema encima del título y el lateral (vídeo + «¿Te queda una duda?»);
   - rehace la portada (index.html) con _taller/web.json: la guía de apertura es
@@ -75,7 +77,7 @@ def cabecera(busca, actual):
         return f'<a href="{href}"{cur}>{txt}</a>'
     f = ''
     if busca:
-        f = f'<form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Busca en las {N} guías"><button type="submit">Buscar</button></form>'
+        f = f'<form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Busca en las guías"><button type="submit">Buscar</button></form>'
     return f'''<header class="m-cab"><div class="m-caja">
   <a class="m-marca" href="/" aria-label="Cuatro Duros, inicio"><img src="/img/avatar.webp?v={V}" alt="" width="34" height="34">Cuatro Duros</a>
   {f}
@@ -90,7 +92,7 @@ PIE = f'''<footer class="m-pie"><div class="m-caja">
   <div><a class="m-marca" href="/" aria-label="Cuatro Duros, inicio"><img src="/img/avatar.webp?v={V}" alt="" width="34" height="34">Cuatro Duros</a>
   <p>Finanzas personales para quien empieza con poco. Divulgación, no asesoramiento financiero personalizado. Si un enlace es de afiliado, lo indico siempre.</p></div>
   <div><h2>Temas</h2><ul><li><a href="/guias/#primer-sueldo">Primer sueldo</a></li><li><a href="/guias/#bancos">Bancos</a></li><li><a href="/guias/#ahorrar">Ahorrar</a></li><li><a href="/guias/#invertir">Invertir</a></li><li><a href="/guias/">Todas las guías</a></li></ul></div>
-  <div><h2>Herramientas</h2><ul><li><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a></li><li><a href="/herramientas/ahorro-movil">Ahorro en el móvil</a></li><li><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a></li><li><a href="/herramientas/alquiler-y-sueldo">Alquiler y sueldo</a></li><li><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></li></ul></div>
+  <div><h2>Herramientas</h2><ul><li><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a></li><li><a href="/herramientas/calculadora-sueldo-neto">Sueldo neto</a></li><li><a href="/herramientas/calculadora-finiquito">Finiquito</a></li><li><a href="/herramientas/calculadora-paro">Paro</a></li><li><a href="/herramientas/ahorro-movil">Ahorro en el móvil</a></li><li><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a></li><li><a href="/herramientas/alquiler-y-sueldo">Alquiler y sueldo</a></li><li><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></li></ul></div>
   <div><h2>Cuatro Duros</h2><ul><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tiktok">Vídeos</a></li><li><a href="/#pide">Pídeme un vídeo</a></li></ul></div>
   <div><h2>Síguenos</h2><ul><li><a href="{TK}" rel="noopener" target="_blank">TikTok</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram</a></li><li><a href="{YT}" rel="noopener" target="_blank">YouTube</a></li></ul></div>
   <div class="m-legal"><span>© 2026 Cuatro Duros</span><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
@@ -261,9 +263,9 @@ def portada():
 <section class="m-bloque" aria-labelledby="h-util"><div class="m-caja">
   <div class="m-bloque-cab"><div><h2 id="h-util">Haz tus cuentas</h2><p>Gratis y sin registrarte.</p></div><a href="/herramientas/">Todas las calculadoras</a></div>
   <div class="m-utiles">
-    <a class="m-util" href="/comparativas/cuentas-estudiantes"><span class="m-tipo">Comparativa</span><h3>Cuentas para estudiantes y jóvenes</h3><p>5 cuentas sin mantenimiento ni nómina.</p><span class="m-usar">Ver la comparativa</span></a>
-    <a class="m-util" href="/herramientas/alquiler-y-sueldo"><span class="m-tipo">Calculadora</span><h3>¿Cuánto tienes que cobrar para pagar el alquiler?</h3><p>Con la regla del 30 %.</p><span class="m-usar">Calcular</span></a>
-    <a class="m-util" href="/herramientas/calculadora-interes-compuesto"><span class="m-tipo">Calculadora</span><h3>Interés compuesto</h3><p>Lo que crece lo que ahorras cada mes.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-sueldo-neto"><span class="m-tipo">Calculadora</span><h3>¿Cuánto te llega de tu sueldo en 2027?</h3><p>De bruto a neto, con el IRPF nuevo.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-finiquito"><span class="m-tipo">Calculadora</span><h3>¿Cuánto te deben de finiquito?</h3><p>Si te vas, te echan o se acaba tu contrato.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-paro"><span class="m-tipo">Calculadora</span><h3>¿Cuánto cobrarías de paro?</h3><p>La cantidad al mes y cuántos meses.</p><span class="m-usar">Calcular</span></a>
     <a class="m-util" href="/herramientas/ahorro-movil"><span class="m-tipo">Calculadora</span><h3>¿Cuánto ahorras si cambias de compañía de móvil?</h3><p>Con tarifas baratas y sin permanencia.</p><span class="m-usar">Calcular</span></a>
   </div>
 </div></section>
@@ -359,6 +361,20 @@ def fechas_sitemap():
     if n != s: escribir('sitemap.xml', n)
 
 
+# ---------- una guía por línea: dos PR que añaden guías distintas no tocan la misma línea ----------
+def una_por_linea():
+    out = []
+    s = leer('guias/index.html', crudo=True)
+    n = s.replace('</li><li><a class="g-fila"', '</li>\n<li><a class="g-fila"')
+    if n != s: escribir('guias/index.html', n); out.append('guias/index.html')
+    s = leer('js/guias.js')
+    m = re.match(r'window\.GUIAS\s*=\s*', s)
+    lista, fin = json.JSONDecoder().raw_decode(s, m.end())
+    n = 'window.GUIAS=[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in lista) + '\n]' + s[fin:]
+    if n != s: escribir('js/guias.js', n); out.append('js/guias.js')
+    return out
+
+
 # ---------- comprobaciones ----------
 def avisos():
     out = []
@@ -401,6 +417,7 @@ if __name__ == '__main__':
         if seo(rel) and rel not in cambios: cambios.append(rel)
         if sellar(rel) and rel not in cambios: cambios.append(rel)
     fechas_sitemap()
+    cambios += [x for x in una_por_linea() if x not in cambios]
     print(f'{N} guías. Páginas cambiadas: {len(cambios)}')
     for c in cambios: print('  ', c)
     a = avisos()
