@@ -115,7 +115,9 @@ def main():
         if e != 'M' or f in ('index.html', 'guias/index.html', 'js/guias.js', 'sitemap.xml', '_taller/web.json') or f.endswith('.pyc'): continue
         if f not in en_main: aparte.append(f); continue
         if f.startswith('_taller/') or not f.endswith('.html'):
-            if ver(rama, f) != ver(MAIN, f): aparte.append(f)
+            # si todo lo que añadía el PR ya está publicado, no hay nada que repasar
+            antes, ya = set(ver(base, f).split('\n')), set(ver(MAIN, f).split('\n'))
+            if any(l not in antes and l not in ya for l in ver(rama, f).split('\n')): aparte.append(f)
         elif sin_generado(ver(base, f)) != sin_generado(ver(rama, f)):
             (unidas if unir(f, base, rama) else aparte).append(f)
 
