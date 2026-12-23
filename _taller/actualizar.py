@@ -17,6 +17,7 @@ import glob, html, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(R, '_taller', 'web.json'), encoding='utf-8'))
 V = CFG['version']
+VC = CFG.get('version_css', V)
 TK = 'https://www.tiktok.com/@cuatro.duros'
 IG = 'https://www.instagram.com/cuatro.duros/'
 YT = 'https://www.youtube.com/@cuatrodurosweb'
@@ -137,6 +138,7 @@ def pagina(rel):
                   '<link rel="preload" href="/fonts/franklin-normal-latin.woff2" as="font" type="font/woff2" crossorigin>')
     # las portadas llevan su propio sello (sellar); aquí solo el ?v= de versión del resto
     s = re.sub(r'([\w/.-]*\.(?:css|js|webp))\?v=[\d.]+(?![0-9a-f])', lambda m: m.group(0) if '/portadas/' in m.group(1) else f'{m.group(1)}?v={V}', s)
+    s = re.sub(r'(/css/estilos\.css)\?v=[\d.]+', rf'\g<1>?v={VC}', s)
     s = re.sub(r'<div class="meta">.*?</div>', lambda m: m.group(0).replace(' · Revisado', '<br>Revisado').replace(' · Actualizado', '<br>Actualizado').replace(' · ', ', '), s, flags=re.S)
     s = filas(s)
     if es_guia:

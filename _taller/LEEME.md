@@ -22,7 +22,7 @@ Sirve para que la web nueva no se rompa cuando se añade una guía.
    Un capítulo que aún no tiene guía lleva `"guia": null` y enlaza a TikTok.
 6. Ejecuta `python3 _taller/actualizar.py`. Sella cada portada con `?v=<huella>` (si cambias una imagen, los navegadores la piden de nuevo), pone cabecera, pie, portadas, lateral y portada,
    cuenta las guías y avisa de lo que falte. Se puede ejecutar las veces que haga falta.
-7. Si has cambiado el CSS o los JS, sube `version` en `_taller/web.json` y vuelve a ejecutarlo
+7. Si has cambiado el CSS, sube `version_css` en `_taller/web.json` (si son los JS, `version`) y vuelve a ejecutarlo
    para que los navegadores no sirvan la versión vieja.
 
 ## Qué no hay que hacer
