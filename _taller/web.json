@@ -19,6 +19,7 @@
    "entradilla": "Cuándo cobras la baja, cuánto (0, 60 y 75 %), quién te la paga y el cambio del 1 de diciembre: ahora cuenta tu nómina de hace dos meses.",
    "video": "¿Baja médica en tu primer trabajo?"}
  ],
+ "apertura": {"guia": "vender-vinted-hacienda", "tema": "Segunda mano y Hacienda", "titular": "¿Vendes en Vinted? Hacienda puede saberlo, pero solo pagas si ganas", "entradilla": "La app manda tus datos con 30 ventas o más de 2.000 € en un año. Cuándo pagas, cuánto y qué guardar, con dos ejemplos.", "alt": "Portada del vídeo: ¿vendes en Vinted? Hacienda puede saberlo, 30 ventas o más de 2.000 €", "video": "¿Vendes en Vinted? Hacienda puede saberlo", "relacionadas": ["declaracion-renta-estudiante", "tramos-irpf-si-gano-mas-pago-mas"]},
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
   ["/guias/primera-nomina", "Qué hacer con tu primera nómina", "Bruto y neto, y una regla fácil para repartirla"],
