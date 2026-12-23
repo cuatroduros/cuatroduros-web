@@ -18,7 +18,7 @@
    "entradilla": "Cuándo cobras la baja, cuánto (0, 60 y 75 %), quién te la paga y el cambio del 1 de diciembre: ahora cuenta tu nómina de hace dos meses.",
    "video": "¿Baja médica en tu primer trabajo?"}
  ],
- "apertura": {"guia": "roaming-reino-unido-esim", "tema": "eSIM por país: Reino Unido", "titular": "¿Vas al Reino Unido? El DNI no te vale y el roaming depende de tu tarifa", "entradilla": "Hay tarifas que cobran los datos aparte, hasta 9 € al día. Lo que cobra cada compañía, una eSIM de datos que no empieza a contar hasta que llegas y los papeles para entrar.", "alt": "Portada del vídeo: ¿Reino Unido? El DNI no te vale. ¿Y tu roaming? Depende de tu tarifa", "video": "¿Reino Unido? El DNI no te vale. ¿Y tu roaming?", "relacionadas": ["roaming-suiza-esim", "roaming-fuera-ue-esim"]},
+ "apertura": {"guia": "roaming-reino-unido-esim", "tema": "eSIM por país: Reino Unido", "titular": "¿Vas al Reino Unido? El DNI no te vale y el roaming depende de tu tarifa", "entradilla": "Hay tarifas que cobran los datos aparte, hasta 9 € al día. Lo que cobra cada compañía, una eSIM de datos que no empieza a contar hasta que llegas y los papeles para entrar.", "alt": "Portada del vídeo: ¿Reino Unido? El DNI no te vale. Un control de pasaportes rechaza el DNI y Don Duro enseña el pasaporte", "video": "¿Reino Unido? El DNI no te vale. ¿Y tu roaming?", "relacionadas": ["roaming-suiza-esim", "roaming-fuera-ue-esim"]},
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
   ["/guias/primera-nomina", "Qué hacer con tu primera nómina", "Bruto y neto, y una regla fácil para repartirla"],
