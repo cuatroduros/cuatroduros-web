@@ -19,6 +19,7 @@
    "entradilla": "Cuándo cobras la baja, cuánto (0, 60 y 75 %), quién te la paga y el cambio del 1 de diciembre: ahora cuenta tu nómina de hace dos meses.",
    "video": "¿Baja médica en tu primer trabajo?"}
  ],
+ "apertura": {"guia": "bizum-por-error", "tema": "Ojo con esto", "titular": "¿Te llega un Bizum de un desconocido? No lo devuelvas todavía", "entradilla": "Puede ser dinero robado y acabar pagándolo tú. Qué hacer paso a paso, el mensaje para contestar y qué pasa si te lo quedas.", "alt": "Portada del vídeo: has recibido 150 € de un desconocido, no lo devuelvas todavía", "video": "Te llega un Bizum de un desconocido", "relacionadas": ["evitar-comisiones-banco", "tarjeta-debito-o-credito"]},
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
   ["/guias/primera-nomina", "Qué hacer con tu primera nómina", "Bruto y neto, y una regla fácil para repartirla"],
