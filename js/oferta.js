@@ -1,4 +1,4 @@
-/* Copiar el código de descuento: botón «Copiar» y enlaces «Copiar código y ver…» (data-copia). */
+/* Copiar el código de descuento: botón «Copiar» (data-copia). */
 (function(){
   function copiar(txt){
     if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(function(){return true},function(){return antiguo(txt)});
@@ -15,7 +15,6 @@
     el.addEventListener('click',function(){
       var original=el.dataset.txt||el.textContent; el.dataset.txt=original;
       copiar(el.dataset.copia).then(function(ok){
-        if(el.tagName!=='BUTTON') return;   // los enlaces siguen su camino, copie o no
         el.textContent=ok?'Copiado':'Cópialo a mano';
         setTimeout(function(){ el.textContent=original; },2500);
       });
