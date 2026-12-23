@@ -23,6 +23,12 @@
    "entradilla": "Cuánto baja la retención según tu sueldo, por qué a los contratos cortos les quitan un 2 % y cómo evitar el susto en la renta si tienes dos trabajos.",
    "video": "Tu nómina de enero: menos IRPF"}
  ],
+ "apertura": {"guia": "roaming-suiza-esim", "tema": "eSIM por país: Suiza",
+   "titular": "¿Vas a Suiza? No pasas control de pasaportes, pero tu móvil sí nota la frontera",
+   "entradilla": "Suiza está en Schengen pero no en la UE: hay tarifas que cobran 6,05 € cada día que usas datos. Lo que cobra cada compañía y cómo usar una eSIM de datos, paso a paso.",
+   "alt": "Portada del vídeo: Suiza, sin control de pasaportes, 6,05 € al día por 500 MB de roaming en algunas tarifas",
+   "video": "¿Vas a Suiza? Tu móvil sí nota la frontera",
+   "relacionadas": ["roaming-fuera-ue-esim", "roaming-andorra-esim"]},
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
   ["/guias/primera-nomina", "Qué hacer con tu primera nómina", "Bruto y neto, y una regla fácil para repartirla"],
