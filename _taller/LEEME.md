@@ -25,6 +25,26 @@ Sirve para que la web nueva no se rompa cuando se añade una guía.
 7. Si has cambiado el CSS, sube `version_css` en `_taller/web.json` (si son los JS, `version`) y vuelve a ejecutarlo
    para que los navegadores no sirvan la versión vieja.
 
+## Calculadoras de sueldo neto, finiquito y paro
+
+Las cuentas están en `js/calculos-laborales.js`, separadas de las páginas. Al cambiar una cifra (cotización, IPREM, SMI, retención):
+
+1. Cámbiala ahí y ejecuta `node _taller/pruebas/calculos.test.js`.
+2. Repasa las tablas y los ejemplos escritos en las tres páginas de `herramientas/`: son texto fijo.
+3. Sube `version` en `_taller/web.json` y ejecuta `actualizar.py`.
+
+## Poner al día un PR con una guía programada
+
+En la rama del PR, con todo guardado en commits:
+
+    python3 _taller/al-dia.py
+
+Parte de la web publicada (`origin/main`), le añade solo lo que trae el PR (guía, portada, fila del índice, buscador, sitemap,
+capítulo o `apertura`) y lo deja en un commit que une las dos ramas, sin reescribir el historial. Después, `git push` normal.
+No fusiona nada. Hay que pasarlo justo antes de publicar: aunque GitHub no marque choque, la portada pudo cambiar.
+Si la guía es un capítulo de la serie, quita `apertura` para que la portada abra con él.
+Si avisa de cambios en otras páginas que no ha podido unir, hay que repasarlos a mano.
+
 ## Qué no hay que hacer
 
 - No usar el generador v5 (`generador-web-v5.zip`): saca el diseño antiguo.
