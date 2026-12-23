@@ -90,7 +90,7 @@ PIE = f'''<footer class="m-pie"><div class="m-caja">
   <div><a class="m-marca" href="/" aria-label="Cuatro Duros, inicio"><img src="/img/avatar.webp?v={V}" alt="" width="34" height="34">Cuatro Duros</a>
   <p>Finanzas personales para quien empieza con poco. Divulgación, no asesoramiento financiero personalizado. Si un enlace es de afiliado, lo indico siempre.</p></div>
   <div><h2>Temas</h2><ul><li><a href="/guias/#primer-sueldo">Primer sueldo</a></li><li><a href="/guias/#bancos">Bancos</a></li><li><a href="/guias/#ahorrar">Ahorrar</a></li><li><a href="/guias/#invertir">Invertir</a></li><li><a href="/guias/">Todas las guías</a></li></ul></div>
-  <div><h2>Herramientas</h2><ul><li><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a></li><li><a href="/herramientas/ahorro-movil">Ahorro en el móvil</a></li><li><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a></li><li><a href="/herramientas/alquiler-y-sueldo">Alquiler y sueldo</a></li><li><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></li></ul></div>
+  <div><h2>Herramientas</h2><ul><li><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a></li><li><a href="/herramientas/calculadora-sueldo-neto">Sueldo neto</a></li><li><a href="/herramientas/calculadora-finiquito">Finiquito</a></li><li><a href="/herramientas/calculadora-paro">Paro</a></li><li><a href="/herramientas/ahorro-movil">Ahorro en el móvil</a></li><li><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a></li><li><a href="/herramientas/alquiler-y-sueldo">Alquiler y sueldo</a></li><li><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></li></ul></div>
   <div><h2>Cuatro Duros</h2><ul><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tiktok">Vídeos</a></li><li><a href="/#pide">Pídeme un vídeo</a></li></ul></div>
   <div><h2>Síguenos</h2><ul><li><a href="{TK}" rel="noopener" target="_blank">TikTok</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram</a></li><li><a href="{YT}" rel="noopener" target="_blank">YouTube</a></li></ul></div>
   <div class="m-legal"><span>© 2026 Cuatro Duros</span><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
@@ -261,9 +261,9 @@ def portada():
 <section class="m-bloque" aria-labelledby="h-util"><div class="m-caja">
   <div class="m-bloque-cab"><div><h2 id="h-util">Haz tus cuentas</h2><p>Gratis y sin registrarte.</p></div><a href="/herramientas/">Todas las calculadoras</a></div>
   <div class="m-utiles">
-    <a class="m-util" href="/comparativas/cuentas-estudiantes"><span class="m-tipo">Comparativa</span><h3>Cuentas para estudiantes y jóvenes</h3><p>5 cuentas sin mantenimiento ni nómina.</p><span class="m-usar">Ver la comparativa</span></a>
-    <a class="m-util" href="/herramientas/alquiler-y-sueldo"><span class="m-tipo">Calculadora</span><h3>¿Cuánto tienes que cobrar para pagar el alquiler?</h3><p>Con la regla del 30 %.</p><span class="m-usar">Calcular</span></a>
-    <a class="m-util" href="/herramientas/calculadora-interes-compuesto"><span class="m-tipo">Calculadora</span><h3>Interés compuesto</h3><p>Lo que crece lo que ahorras cada mes.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-sueldo-neto"><span class="m-tipo">Calculadora</span><h3>¿Cuánto te llega de tu sueldo en 2027?</h3><p>De bruto a neto, con el IRPF nuevo.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-finiquito"><span class="m-tipo">Calculadora</span><h3>¿Cuánto te deben de finiquito?</h3><p>Si te vas, te echan o se acaba tu contrato.</p><span class="m-usar">Calcular</span></a>
+    <a class="m-util" href="/herramientas/calculadora-paro"><span class="m-tipo">Calculadora</span><h3>¿Cuánto cobrarías de paro?</h3><p>La cantidad al mes y cuántos meses.</p><span class="m-usar">Calcular</span></a>
     <a class="m-util" href="/herramientas/ahorro-movil"><span class="m-tipo">Calculadora</span><h3>¿Cuánto ahorras si cambias de compañía de móvil?</h3><p>Con tarifas baratas y sin permanencia.</p><span class="m-usar">Calcular</span></a>
   </div>
 </div></section>
