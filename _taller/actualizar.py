@@ -68,6 +68,7 @@ GS = {g['slug']: g for g in G}
 N = sum(1 for g in G if g['href'].startswith('/guias/'))
 SERIE = CFG['serie']
 VIDEO = {c['guia']: c['video'] for c in SERIE if c.get('guia') and c.get('video')}
+VIDEO.update(CFG.get('videos', {}))   # guías con vídeo que no son de la serie
 
 
 # ---------- piezas comunes ----------
