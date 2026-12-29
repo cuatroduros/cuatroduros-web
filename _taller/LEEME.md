@@ -25,12 +25,12 @@ Sirve para que la web nueva no se rompa cuando se añade una guía.
 7. Si has cambiado el CSS, sube `version_css` en `_taller/web.json` (si son los JS, `version`) y vuelve a ejecutarlo
    para que los navegadores no sirvan la versión vieja.
 
-## Calculadoras de sueldo neto, finiquito y paro
+## Calculadoras de sueldo neto, finiquito, paro y baja médica
 
 Las cuentas están en `js/calculos-laborales.js`, separadas de las páginas. Al cambiar una cifra (cotización, IPREM, SMI, retención):
 
 1. Cámbiala ahí y ejecuta `node _taller/pruebas/calculos.test.js`.
-2. Repasa las tablas y los ejemplos escritos en las tres páginas de `herramientas/`: son texto fijo.
+2. Repasa las tablas y los ejemplos escritos en las cuatro páginas de `herramientas/`: son texto fijo. En la de sueldo, también «Qué está aprobado para 2027 y qué falta».
 3. Sube `version` en `_taller/web.json` y ejecuta `actualizar.py`.
 
 ## Poner al día un PR con una guía programada
