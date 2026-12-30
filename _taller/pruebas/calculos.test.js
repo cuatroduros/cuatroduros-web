@@ -94,6 +94,31 @@ for (const [d, m] of [[90, 3], [119, 3], [120, 4], [150, 5], [179, 5], [180, 6],
 igual('subsidio, importe', paro({ dias: 200, base: 1500 }).mes, 570); igual('89 días', paro({ dias: 89, base: 1500 }).tipo, 'nada');
 igual('media jornada, tope', paro({ dias: 400, base: 1500, jornada: 0.5 }).primero.bruto, 612.5);
 
+// --- baja médica ---
+const baja = (o) => C.baja({ motivo: 'comun', cotizado: true, entrada: 'antes', ...o, ini: D(o.ini || '2027-01-11') });
+// guía de la web: 1.300 € en 14 pagas, 30 días: 50,56 € al día; 0 + 516 + 379 = 895 €
+let b = baja({ base: 1300 * 14 / 12, dias: 30 });
+igual('baja, día', b.dia, 50.56); igual('baja, total', b.total, 895, 0.5); igual('baja, 4 a 20', b.tramos[1].importe + b.tramos[2].importe, 516, 0.5); igual('baja, desde 21', b.tramos[3].importe, 379, 0.5);
+// guiafiscal.es (regla nueva): 1.800 € y 30 días, 1.062 €; 2.500 € y 10 días, 350 €
+igual('1.800 €', baja({ base: 1800, dias: 30 }).total, 1062); igual('2.500 €', baja({ base: 2500, dias: 10 }).total, 350, 0.05);
+// guiafiscal.es: accidente de trabajo, 2.100 € y 730 € de horas extra al año, 11 días: base de 72 € y 540 € desde el día 2; el día 1 va entero
+b = baja({ motivo: 'profesional', base: 2100, extrasAnio: 730, dias: 11 });
+igual('profesional, base', b.dia, 72); igual('profesional, 2 a 11', b.tramos[1].importe, 540); igual('profesional, día 1', b.tramos[0].importe, 70);
+// cada día suma lo suyo y los tramos cubren todos los días
+for (let d = 1; d <= 545; d++) {
+  let s = 0; for (let i = 1; i <= d; i++) s += i < 4 ? 0 : i < 21 ? .6 : .75;
+  b = baja({ base: 1500, dias: d }); igual('suma ' + d, b.total, s * 50); igual('días ' + d, b.tramos.reduce((x, t) => x + t.dias, 0), d);
+}
+// nómina que cuenta: hasta el 30-11-2026, el mes anterior; desde el 1-12, dos meses antes; si acabas de entrar, el mes anterior o el mismo
+for (const [i, e, m] of [['2026-11-30', 'antes', '2026-10-01'], ['2026-12-01', 'antes', '2026-10-01'], ['2027-01-31', 'antes', '2026-11-01'], ['2027-02-10', 'antes', '2026-12-01'], ['2027-03-01', 'antes', '2027-01-01'], ['2027-01-11', 'previo', '2026-12-01'], ['2027-01-11', 'mismo', '2027-01-01']]) igual('mes ' + i + e, C.mesBaja(D(i), e), D(m));
+igual('sin 180 días', baja({ base: 1500, dias: 30, cotizado: false }).total, 0); igual('accidente sin 180 días', baja({ base: 1500, dias: 10, cotizado: false, motivo: 'accidente' }).total, 210);
+igual('base máxima', baja({ base: 9000, dias: 30 }).dia, 170.04); igual('tres días', baja({ base: 1500, dias: 3 }).total, 0);
+// tiempo parcial (art. 248): sep, oct y nov son 91 días
+igual('parcial', baja({ base: 910, dias: 10, parcial: true }).dia, 30);
+// convenio: hasta el 100 % desde el día 1 da el sueldo entero; desde el 4, todo menos tres días
+igual('convenio 100', baja({ base: 1500, dias: 30, completa: 100 }).total, 1500); igual('convenio desde el 4', baja({ base: 1500, dias: 30, completa: 100, desde: 4 }).total, 1350);
+igual('convenio desde el 10', baja({ base: 1500, dias: 30, completa: 100, desde: 10 }).total, 6 * 30 + 21 * 50); igual('convenio en accidente', baja({ base: 1500, dias: 30, completa: 100, motivo: 'profesional' }).total, 1500);
+
 // --- números escritos por la gente ---
 for (const [t, v] of [['1.500', 1500], ['1500,50', 1500.5], ['1.234,5', 1234.5], ['1500.50', 1500.5], ['24.000 €', 24000], ['', 0], ['18004', 18004]]) igual('leer ' + t, C.num(t), v);
 igual('escribir', C.eur(1234567.891, 1), '1.234.567,89\u00a0€'); igual('negativo', C.eur(-750), '−750\u00a0€'); igual('decimales', C.dec(6.5, 2), '6,5'); igual('entero', C.dec(30, 1), '30');

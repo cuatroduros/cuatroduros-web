@@ -1,5 +1,5 @@
 {
- "version": "6.1",
+ "version": "6.2",
  "version_css": "6.3",
  "serie": [
   {"cap": 1, "titulo": "Contrato de Navidad: lo que te deben cuando acaba", "guia": null, "portada": "video-contrato-navidad", "alt": "Portada: contrato de Navidad, al acabar te deben más de 140 €"},
@@ -9,6 +9,7 @@
   {"cap": 5, "titulo": "Baja médica: cuándo la cobras y cuánto", "guia": "baja-medica", "alt": "Portada del vídeo: ¿te pones malo en tu primer trabajo? 0 € de baja si no tienes 180 días cotizados", "titular": "¿Te pones malo en tu primer trabajo? Sin 180 días cotizados, la baja puede salir a 0 €", "entradilla": "Cuándo cobras la baja, cuánto (0, 60 y 75 %), quién te la paga y el cambio del 1 de diciembre: ahora cuenta tu nómina de hace dos meses.", "video": "¿Baja médica en tu primer trabajo?"}
  ],
  "apertura": {"guia": "roaming-reino-unido-esim", "tema": "eSIM por país: Reino Unido", "titular": "¿Vas al Reino Unido? El DNI no te vale y el roaming depende de tu tarifa", "entradilla": "Hay tarifas que cobran los datos aparte, hasta 9 € al día. Lo que cobra cada compañía, una eSIM de datos que no empieza a contar hasta que llegas y los papeles para entrar.", "alt": "Portada del vídeo: ¿Reino Unido? El DNI no te vale. Un control de pasaportes rechaza el DNI y Don Duro enseña el pasaporte", "video": "¿Reino Unido? El DNI no te vale. ¿Y tu roaming?", "relacionadas": ["roaming-suiza-esim", "roaming-fuera-ue-esim"]},
+ "videos": {"cuanto-dar-free-tour": "¿Cuánto se deja en un free tour?"},
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
  "empieza": [
   ["/guias/primera-nomina", "Qué hacer con tu primera nómina", "Bruto y neto, y una regla fácil para repartirla"],

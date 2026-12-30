@@ -1,4 +1,4 @@
-/* Cálculos de las calculadoras de sueldo neto, finiquito y paro.
+/* Cálculos de las calculadoras de sueldo neto, finiquito, paro y baja médica.
    Solo cuentas, sin tocar la página, para poder probarlas: node _taller/pruebas/calculos.test.js
    Cifras revisadas el 23 dic 2026. Al cambiar de año o si sale la orden de cotización, se tocan aquí. */
 (function(raiz){
@@ -132,6 +132,35 @@
       totalNeto:a.neto*Math.min(dur,180)/30+(b?b.neto*(dur-180)/30:0)};
   }
 
+  // ---------- baja médica (LGSS, arts. 171 a 173, con la redacción del RDL 31/2026) ----------
+  var REGLA_BAJA=fecha(2026,11,1); // desde el 1-12-2026 la base sale de dos meses antes, no del mes anterior
+  // mes de la nómina que cuenta, como fecha de su día 1. entrada: 'antes' | 'previo' | 'mismo', según cuándo entraste en la empresa
+  function mesBaja(ini,entrada){
+    var p=partes(ini),atras=ini<REGLA_BAJA?1:2;
+    if(entrada==='previo')atras=1;
+    if(entrada==='mismo')atras=0;
+    return fecha(p[0],p[1]-atras,1);
+  }
+  // o: {ini (UTC ms), dias, base (cotización de ese mes, con extras), motivo ('comun'|'accidente'|'profesional'), cotizado, entrada,
+  //     parcial (base = media de los tres meses que acaban en mesBaja), extrasAnio (horas extra), completa (% del convenio), desde (día)}
+  function baja(o){
+    var mes=mesBaja(o.ini,o.entrada),m=partes(mes),prof=o.motivo==='profesional',base=Math.min(o.base,SS[m[0]].baseMax),div=30;
+    if(o.parcial&&o.entrada==='antes')div=diasEntre(fecha(m[0],m[1]-2,1),fecha(m[0],m[1],ultimoDia(m[0],m[1])))/3;
+    var dia=red(base/div+(prof?(o.extrasAnio||0)/365:0)),normal=o.base/30,n=Math.min(o.dias,545);
+    var r={mes:mes,dia:dia,tope:o.base>base,normal:normal*n,dias:n,tramos:[],total:0,complemento:0};
+    if(o.motivo==='comun'&&!o.cotizado)return r;
+    var T=prof?[[1,1,100,'empresa'],[2,545,75,'mutua']]:[[1,3,0,'nadie'],[4,15,60,'empresa'],[16,20,60,'mutua'],[21,545,75,'mutua']];
+    T.forEach(function(t){
+      var k=Math.min(n,t[1])-t[0]+1;if(k<1)return;
+      var dueno=prof&&t[0]===1,imp=dueno?normal:k*dia*t[2]/100;
+      r.tramos.push({de:t[0],a:t[0]+k-1,dias:k,pct:t[2],paga:t[3],importe:imp});r.total+=imp;
+      var c=t[0]+k-Math.max(t[0],o.desde||1); // días de este tramo que mejora el convenio
+      if(!dueno&&c>0&&o.completa>t[2])r.complemento+=c*dia*(Math.min(o.completa,100)-t[2])/100;
+    });
+    r.total+=r.complemento;
+    return r;
+  }
+
   // ---------- leer y escribir números en español ----------
   function num(s){ // «1.500», «1500,50», «1.234,5» y «1500.50»
     s=String(s).replace(/[^\d.,]/g,'');
@@ -145,6 +174,6 @@
   }
   function dec(n,d){return String(parseFloat(n.toFixed(d))).replace('.',',')}
 
-  var api={SS:SS,SMI:SMI,IPREM:IPREM,retencion:retencion,sueldoNeto:sueldoNeto,mesesServicio:mesesServicio,finiquito:finiquito,paro:paro,num:num,eur:eur,dec:dec};
+  var api={SS:SS,SMI:SMI,IPREM:IPREM,retencion:retencion,sueldoNeto:sueldoNeto,mesesServicio:mesesServicio,finiquito:finiquito,paro:paro,mesBaja:mesBaja,baja:baja,num:num,eur:eur,dec:dec};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else raiz.CD=api;
 })(this);
