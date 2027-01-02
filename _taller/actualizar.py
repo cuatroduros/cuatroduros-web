@@ -96,7 +96,7 @@ PIE = f'''<footer class="m-pie"><div class="m-caja">
   <div><h2>Herramientas</h2><ul><li><a href="/comparativas/cuentas-estudiantes">Comparativa de cuentas</a></li><li><a href="/herramientas/calculadora-sueldo-neto">Sueldo neto</a></li><li><a href="/herramientas/calculadora-finiquito">Finiquito</a></li><li><a href="/herramientas/calculadora-paro">Paro</a></li><li><a href="/herramientas/calculadora-baja-medica">Baja médica</a></li><li><a href="/herramientas/ahorro-movil">Ahorro en el móvil</a></li><li><a href="/herramientas/calculadora-interes-compuesto">Interés compuesto</a></li><li><a href="/herramientas/alquiler-y-sueldo">Alquiler y sueldo</a></li><li><a href="/checklist-primera-nomina">Checklist del primer sueldo</a></li></ul></div>
   <div><h2>Cuatro Duros</h2><ul><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tiktok">Vídeos</a></li><li><a href="/#pide">Pídeme un vídeo</a></li></ul></div>
   <div><h2>Síguenos</h2><ul><li><a href="{TK}" rel="noopener" target="_blank">TikTok</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram</a></li><li><a href="{YT}" rel="noopener" target="_blank">YouTube</a></li></ul></div>
-  <div class="m-legal"><span>© 2026 Cuatro Duros</span><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
+  <div class="m-legal"><span>© 2027 Cuatro Duros</span><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
 </div></footer>'''
 
 
