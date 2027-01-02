@@ -11,6 +11,10 @@
  "apertura": {"guia": "roaming-reino-unido-esim", "tema": "eSIM por país: Reino Unido", "titular": "¿Vas al Reino Unido? El DNI no te vale y el roaming depende de tu tarifa", "entradilla": "Hay tarifas que cobran los datos aparte, hasta 9 € al día. Lo que cobra cada compañía, una eSIM de datos que no empieza a contar hasta que llegas y los papeles para entrar.", "alt": "Portada del vídeo: ¿Reino Unido? El DNI no te vale. Un control de pasaportes rechaza el DNI y Don Duro enseña el pasaporte", "video": "¿Reino Unido? El DNI no te vale. ¿Y tu roaming?", "relacionadas": ["roaming-suiza-esim", "roaming-fuera-ue-esim"]},
  "videos": {"cuanto-dar-free-tour": "¿Cuánto se deja en un free tour?"},
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
+ "atajos": [
+  ["/simbye", "CUATRODUROS: 15 % en eSIM · Publi"],
+  ["/guias/cuanto-dar-free-tour", "¿Cuánto dar en un free tour?"]
+ ],
  "empieza": [
   ["/guias/primera-nomina", "Qué hacer con tu primera nómina", "Bruto y neto, y una regla fácil para repartirla"],
   ["/comparativas/cuentas-estudiantes", "Las 5 cuentas para jóvenes sin comisiones", "Comparadas con sus requisitos reales"],

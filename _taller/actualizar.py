@@ -212,11 +212,15 @@ def portada():
     cols = '\n    '.join(col(*t) for t in CFG['temas'])
     foto_lead = lead.get('portada') or lead['guia']
 
+    # «atajos» en web.json: lo que nombran los vídeos, a la vista al llegar desde el perfil. El primero, en oro
+    atajos = ''.join(f'<a href="{h}" style="font:700 14.5px/1.2 var(--x);border-radius:999px;padding:9px 14px;text-decoration:none;{"background:var(--oro);color:var(--noche)" if i == 0 else "color:#E3EAE5;border:1px solid #355044"}">{e(t)}</a>' for i, (h, t) in enumerate(CFG.get('atajos', [])))
+    if atajos: atajos = f'\n    <nav aria-label="Lo que sale en los vídeos" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">{atajos}</nav>'
+
     main = f'''<main id="contenido" class="m-inicio">
 <section class="m-pregunta" aria-labelledby="h-pre"><div class="m-caja">
   <div class="m-txt">
     <h1 id="h-pre">¿Qué duda de dinero tienes?</h1>
-    <form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Por ejemplo: finiquito"><button type="submit">Preguntar</button></form>
+    <form class="m-busca" role="search" data-dd-busca><input type="search" name="q" maxlength="200" aria-label="Pregúntale a Don Duro" placeholder="Por ejemplo: finiquito"><button type="submit">Preguntar</button></form>{atajos}
     <p class="m-ayuda">Don Duro busca en las {N} guías y te lleva a la respuesta, con su fuente.</p>
     <div class="m-chips"><button type="button" data-dd-q="horas extra pagar">¿Me tienen que pagar las horas extra?</button><button type="button" data-dd-q="tengo que hacer la renta estudiante">¿Tengo que hacer la renta?</button><button type="button" data-dd-q="cuenta sin comisiones">¿Qué cuenta no cobra comisiones?</button><button type="button" data-dd-q="cuanto dinero empezar a invertir">¿Con cuánto empiezo a invertir?</button></div>
   </div>
