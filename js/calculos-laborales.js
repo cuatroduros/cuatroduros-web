@@ -1,6 +1,6 @@
 /* Cálculos de las calculadoras de sueldo neto, finiquito, paro y baja médica.
    Solo cuentas, sin tocar la página, para poder probarlas: node _taller/pruebas/calculos.test.js
-   Cifras revisadas el 23 dic 2026. Al cambiar de año o si sale la orden de cotización, se tocan aquí. */
+   Cifras revisadas el 2 ene 2027. Al cambiar de año o si sale la orden de cotización, se tocan aquí. */
 (function(raiz){
   // Seguridad Social del trabajador, en % (LGSS y Orden PJC/297/2026; 2027: RDL 46/2026).
   // comunes 4,70 + desempleo 1,55 (1,60 si es temporal) + formación 0,10 + MEI (0,15 en 2026, 0,17 en 2027)
