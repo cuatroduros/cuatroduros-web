@@ -46,6 +46,7 @@
   const FEO = /\b(puta|putas|puto|putos|hijoputa|polla|pollas|follar|follo|sexo|sexual|porno|porn|cono|gilipollas|subnormal|idiota|imbecil|mierda|cabron|zorra|nazi|desnud\w*|nudes?|tetas?|culo|pene|vagina|paja|pajas|mamada|verga|onlyfans|maricon|cojones|capullo|mamon|retrasado|matar|violar|viola\w*)\b/;
   const SALUDO = /^(hola|buenas|hey|ey|que tal|buenos dias|buenas tardes|buenas noches)\b/;
   const GRACIAS = /(gracias|genial|perfecto|crack|top)\b/;
+  const CODIGO = /\b(simbye|cuatroduros|cupon|codigo (de )?(descuento|promocional|esim))\b/;
   const PEDIR = /(video|pedir|pideme|propon|sugerenc|podrias hacer|haz un)/;
 
   const T = {
@@ -54,6 +55,7 @@
     feo:'Yo solo hablo de dinero y de las guías de Cuatro Duros. ¿Te busco alguna?',
     gracias:'¡A ti! Si te surge otra duda, aquí estoy.',
     nada:'Eso todavía no lo tengo en la web. ¿Quieres pedirle a Marcos un vídeo sobre ese tema?',
+    codigo:'Con el código <b>CUATRODUROS</b> tienes un 15 % en las eSIM de datos de Simbye. Publi: si compras, recibimos una comisión.<a class="dd-guia" href="/simbye"><span>Publi · enlace de afiliado</span><b>Elige tu destino con el 15 % puesto</b></a>',
     encontrado:'Esto lo tengo explicado aquí:'
   };
 
@@ -84,6 +86,7 @@
     if(RIESGO.test(n)){ msg(T.riesgo,'el','aviso'); ponerChips(CHIPS_INI); return; }
     if(FEO.test(n)){ msg(T.feo,'el'); ponerChips(CHIPS_INI); return; }
     if(PEDIR.test(n)){ irAPedir(q); return; }
+    if(CODIGO.test(n)){ msg(T.codigo,'el'); ponerChips([{t:'Otra duda',q:'__otra'}]); return; }
     const r = buscar(q);
     if(r.length){ msg(T.encontrado + tarjetas(r),'el'); ponerChips([{t:'Otra duda',q:'__otra'},{t:'Pedir un vídeo',q:'__video',oro:true}]); return; }
     if(SALUDO.test(n)){ msg(T.hola,'el'); ponerChips(CHIPS_INI); return; }
