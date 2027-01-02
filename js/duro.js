@@ -55,7 +55,7 @@
     feo:'Yo solo hablo de dinero y de las guías de Cuatro Duros. ¿Te busco alguna?',
     gracias:'¡A ti! Si te surge otra duda, aquí estoy.',
     nada:'Eso todavía no lo tengo en la web. ¿Quieres pedirle a Marcos un vídeo sobre ese tema?',
-    codigo:'Con el código <b>CUATRODUROS</b> tienes un 15 % en las eSIM de datos de Simbye. Publi: si compras, recibimos una comisión.<a class="dd-guia" href="/simbye"><span>Publi · enlace de afiliado</span><b>Elige tu destino con el 15 % puesto</b></a>',
+    codigo:'Con el código <b>CUATRODUROS</b> tienes un 15 % en las eSIM de datos de Simbye. Se resta en el carrito. Publi: si compras, recibimos una comisión.<a class="dd-guia" href="/simbye"><span>Publi · enlace de afiliado</span><b>Elige tu destino con el 15 % puesto</b></a>',
     encontrado:'Esto lo tengo explicado aquí:'
   };
 
