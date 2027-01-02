@@ -11,6 +11,10 @@
  ],
  "videos": {"cuanto-dar-free-tour": "¿Cuánto se deja en un free tour?"},
  "relacionadas_fijas": ["declaracion-renta-estudiante"],
+ "atajos": [
+  ["/simbye", "CUATRODUROS: 15 % en eSIM · Publi"],
+  ["/guias/cuanto-dar-free-tour", "¿Cuánto dar en un free tour?"]
+ ],
  "empieza": [
   ["/guias/primera-nomina", "Qué hacer con tu primera nómina", "Bruto y neto, y una regla fácil para repartirla"],
   ["/comparativas/cuentas-estudiantes", "Las 5 cuentas para jóvenes sin comisiones", "Comparadas con sus requisitos reales"],
